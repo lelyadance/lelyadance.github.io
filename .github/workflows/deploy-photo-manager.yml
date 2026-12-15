@@ -35,10 +35,18 @@ jobs:
       - name: Validate Worker JavaScript
         run: node --check cloudflare/photo-manager/src/index.js
 
-      - name: Apply D1 migrations and deploy Worker
+      - name: Apply remote D1 migrations
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: cloudflare/photo-manager
-          command: d1 migrations apply lelya-photo-manager --remote && deploy
+          command: d1 migrations apply lelya-photo-manager --remote --yes
+
+      - name: Deploy photo manager Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare/photo-manager
+          command: deploy
