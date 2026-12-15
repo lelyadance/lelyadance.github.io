@@ -11,7 +11,7 @@
 - Спецпроект Zauberland: /zauberland/
 
 ## Структура проекта
-\`\`\`text
+```text
 src/
   pages/                  # Astro-маршруты: UA / DE / RU
   layouts/                # Общая HTML-оболочка и SEO
@@ -27,15 +27,15 @@ zauberland/                # Самостоятельный статически
 cloudflare/photo-manager/  # Telegram bot + Worker + D1 migrations
 docs/                      # Документация проекта
 .github/workflows/         # Проверка сборки и деплой GitHub Pages
-\`\`\`
+```
 
 ## Локальная сборка сайта
-\`\`\`bash
+```bash
 npm install
 npm run dev
 npm run build
 npm run preview
-\`\`\`
+```
 
 GitHub Actions собирает Astro, добавляет статические ресурсы и публикует dist/ в GitHub Pages.
 

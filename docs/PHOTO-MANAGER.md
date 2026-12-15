@@ -44,13 +44,13 @@
 
 В терминале выполни:
 
-\`\`\`bash
+```bash
 cd cloudflare/photo-manager
 npm install
 npx wrangler login
 npx wrangler d1 migrations apply lelya-photo-manager --remote
 npx wrangler deploy
-\`\`\`
+```
 
 Если Wrangler попросит выбрать аккаунт Cloudflare, выбери аккаунт, где созданы R2 и D1. После deploy скопируй адрес Worker вида https://lelya-photo-manager.<account-subdomain>.workers.dev.
 
@@ -60,11 +60,11 @@ npx wrangler deploy
 
 Из каталога cloudflare/photo-manager выполни команды по очереди:
 
-\`\`\`bash
+```bash
 npx wrangler secret put TELEGRAM_BOT_TOKEN
 npx wrangler secret put TELEGRAM_WEBHOOK_SECRET
 npx wrangler secret put ADMIN_TELEGRAM_IDS
-\`\`\`
+```
 
 Введи значения по запросу Wrangler:
 
@@ -78,11 +78,11 @@ npx wrangler secret put ADMIN_TELEGRAM_IDS
 
 Подставь свой токен, адрес Worker и ту же строку webhook secret, которую добавил на предыдущем шаге:
 
-\`\`\`bash
+```bash
 curl -X POST "https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/setWebhook" \
   -d "url=https://<WORKER-URL>/telegram/webhook" \
   -d "secret_token=<TELEGRAM_WEBHOOK_SECRET>"
-\`\`\`
+```
 
 Telegram должен вернуть "ok": true. Токен не публикуй в командной истории, скриншотах или репозитории.
 

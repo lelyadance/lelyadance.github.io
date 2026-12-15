@@ -70,7 +70,10 @@
       ru: 'Фото из танцевальной студии LELYA DANCE',
       uk: 'Фото з танцювальної студії LELYA DANCE'
     };
-    fetch(new URL('/api/photos', galleryApi), { headers: { Accept: 'application/json' } })
+    let galleryEndpoint;
+    try { galleryEndpoint = new URL('/api/photos', galleryApi); }
+    catch (error) { console.warn('LELYA DANCE gallery API URL is invalid:', error); }
+    if (galleryEndpoint) fetch(galleryEndpoint, { headers: { Accept: 'application/json' } })
       .then(response => {
         if (!response.ok) throw new Error('Gallery API unavailable');
         return response.json();

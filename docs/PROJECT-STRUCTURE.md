@@ -8,7 +8,7 @@
 
 ## Исходники основного сайта
 
-\`\`\`text
+```text
 src/
 ├── pages/
 │   ├── index.astro
@@ -25,7 +25,7 @@ src/
 │   └── ru.json
 └── i18n/
     └── site-meta.ts
-\`\`\`
+```
 
 Каждый JSON-файл содержит одинаковый набор секций: backdrop, hero, about, teachers, special, gallery, maps, contact и footer.
 

@@ -328,7 +328,7 @@ async function media(request, env, id) {
   const headers = new Headers();
   object.writeHttpMetadata(headers);
   headers.set("content-type", row.mime_type);
-  headers.set("cache-control", "public, max-age=3600, s-maxage=86400");
+  headers.set("cache-control", "public, max-age=300, s-maxage=300");
   headers.set("x-content-type-options", "nosniff");
   headers.set("access-control-allow-origin", env.PUBLIC_SITE_ORIGIN || "https://lelyadance.github.io");
   return new Response(request.method === "HEAD" ? null : object.body, { headers });
