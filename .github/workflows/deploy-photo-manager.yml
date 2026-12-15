@@ -1,0 +1,44 @@
+name: Deploy LELYA photo manager
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "cloudflare/photo-manager/**"
+      - ".github/workflows/deploy-photo-manager.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lelya-photo-manager-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Apply D1 migrations and deploy Worker
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Worker dependencies
+        working-directory: cloudflare/photo-manager
+        run: npm install
+
+      - name: Validate Worker JavaScript
+        run: node --check cloudflare/photo-manager/src/index.js
+
+      - name: Apply D1 migrations and deploy Worker
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: cloudflare/photo-manager
+          command: d1 migrations apply lelya-photo-manager --remote && deploy
