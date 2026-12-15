@@ -5,7 +5,7 @@ compatibility_date = "2026-12-15"
 [[d1_databases]]
 binding = "DB"
 database_name = "lelya-photo-manager"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "e7eb697a-f635-426a-b62e-c5f9eeee479f"
 migrations_dir = "migrations"
 
 [vars]
