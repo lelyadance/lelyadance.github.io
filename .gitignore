@@ -1,0 +1,10 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Future build output and dependencies
+dist/
+node_modules/
+.astro/

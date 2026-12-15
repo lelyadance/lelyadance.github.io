@@ -315,3 +315,58 @@ section h2{font-size:clamp(2.6rem,5vw,4.35rem)}
  .hero-mascot-caption{font-size:.56rem}
 }
 @media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}}
+
+
+/* Mobile polish — navigation and character blocks */
+@media(max-width:700px){
+  .site-nav{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand languages" "cta cta";
+    align-items:center;
+    column-gap:10px;
+    row-gap:12px;
+    height:auto;
+    min-height:0;
+    padding:16px 0 8px;
+  }
+  .site-nav>.brand-mark{grid-area:brand;min-width:0}
+  .site-nav>.language-switch{grid-area:languages;justify-self:end;margin:0}
+  .site-nav>.nav-cta{
+    grid-area:cta;
+    justify-self:center;
+    margin:0;
+    min-height:42px;
+    padding:10px 20px;
+    font-size:.76rem;
+  }
+  .hero-inner{padding-top:16px}
+  .ballerina-wrapper-ua,.ballerina-wrapper-ru,.ballerina-wrapper-de{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    margin:0 auto 12px;
+  }
+  .uaspeech-bubble,.ruspeech-bubble,.despeech-bubble{display:none!important}
+  .ballerina-wrapper-ua .uaballerina-img,
+  .ballerina-wrapper-ru .ballerina-img,
+  .ballerina-wrapper-de .ballerina-img{
+    display:block;
+    width:clamp(76px,24vw,112px);
+    max-height:130px;
+    height:auto;
+    object-fit:contain;
+    margin:0 auto;
+  }
+}
+@media(max-width:390px){
+  .site-nav{row-gap:10px;padding-top:13px}
+  .brand-mark{font-size:.9rem}
+  .site-nav>.nav-cta{font-size:.7rem;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
