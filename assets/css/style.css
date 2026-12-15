@@ -370,3 +370,30 @@ section h2{font-size:clamp(2.6rem,5vw,4.35rem)}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+/* Mobile: remove leftover decorative motion and reveal artifacts.
+   Keep the desktop entrance effects; mobile gets a stable, fully visible layout. */
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .hero-visual-mark,
+  .hero-sticker,
+  .hero-spark {
+    display: none !important;
+  }
+  .hero-mascot {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .reveal-ready .reveal,
+  .reveal-ready .reveal.is-visible {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
