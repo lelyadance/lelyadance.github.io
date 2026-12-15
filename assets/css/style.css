@@ -397,3 +397,11 @@ section h2{font-size:clamp(2.6rem,5vw,4.35rem)}
     filter: none !important;
   }
 }
+
+
+/* Hard stop for legacy motion on phones and touch devices. */
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  .animated-bg, #particles, .hero-visual-mark, .hero-sticker, .hero-spark { display: none !important; }
+  .reveal-ready .reveal, .reveal-ready .reveal.is-visible { opacity: 1 !important; visibility: visible !important; transform: none !important; filter: none !important; }
+  .hero-mascot, .hero-mascot-card, .btn, .btn::before, .btn::after { animation: none !important; transition: none !important; }
+}
