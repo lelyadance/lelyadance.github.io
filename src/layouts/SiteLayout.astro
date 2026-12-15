@@ -1,12 +1,9 @@
 ---
 import { siteMeta, type SiteLanguage } from '../i18n/site-meta';
-
 interface Props { lang: SiteLanguage }
 const { lang } = Astro.props;
 const meta = siteMeta[lang];
 const canonical = new URL(meta.path, Astro.site);
-// GitHub Actions injects the commit SHA at build time. Changing the query
-// string makes Safari fetch fresh assets instead of reusing stale CSS/JS.
 const assetVersion = import.meta.env.PUBLIC_ASSET_VERSION ?? 'dev';
 ---
 <!doctype html>
@@ -15,7 +12,7 @@ const assetVersion = import.meta.env.PUBLIC_ASSET_VERSION ?? 'dev';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={meta.description} />
-    <meta name="theme-color" content="#f7f4ed" />
+    <meta name="theme-color" content="#35105f" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="uk" href={new URL('/', Astro.site)} />
