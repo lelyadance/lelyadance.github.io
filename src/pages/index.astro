@@ -1,0 +1,6 @@
+---
+// Temporary compatibility bridge: keep the current Ukrainian page pixel-identical
+// while moving the site into Astro in controlled, testable steps.
+import page from '../../index.html?raw';
+---
+<Fragment set:html={page} />
