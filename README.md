@@ -46,3 +46,7 @@ GitHub Actions собирает Astro, добавляет статические
 - Сохранять оригинальные фотографии и маскот.
 - Zauberland остаётся самостоятельной страницей со своими CSS/JS.
 - Переводы основного сайта хранятся в src/data/pages/, а общая композиция — в Astro-компонентах.
+
+## CI
+
+Pull requests are validated with the same Astro build and static-file checks used before deployment.
