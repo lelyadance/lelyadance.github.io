@@ -30,6 +30,7 @@ jobs:
         run: npm run build
         env:
           PUBLIC_ASSET_VERSION: ${{ github.sha }}
+          PUBLIC_GALLERY_API: ${{ vars.PUBLIC_GALLERY_API }}
       - name: Copy existing static assets and Zauberland
         run: cp -R assets images img zauberland dist/
       - name: Configure GitHub Pages

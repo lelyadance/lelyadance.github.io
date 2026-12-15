@@ -33,7 +33,7 @@ const assetVersion = import.meta.env.PUBLIC_ASSET_VERSION ?? 'dev';
     <link rel="stylesheet" href={`/assets/css/style.css?v=${assetVersion}`} />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet" />
   </head>
-  <body>
+  <body data-gallery-api={import.meta.env.PUBLIC_GALLERY_API ?? ''}>
     <slot />
     <script is:inline src={`/assets/js/script.js?v=${assetVersion}`}></script>
   </body>

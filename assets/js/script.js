@@ -59,6 +59,40 @@
     });
   }
 
+
+  // Load Telegram-managed gallery photos when the public Worker URL is configured.
+  const gallery = document.querySelector('[data-gallery-container]');
+  const galleryApi = document.body.dataset.galleryApi;
+  if (gallery && galleryApi) {
+    const language = document.documentElement.lang || 'de';
+    const emptyAlt = {
+      de: 'Foto aus dem Tanzstudio LELYA DANCE',
+      ru: 'Фото из танцевальной студии LELYA DANCE',
+      uk: 'Фото з танцювальної студії LELYA DANCE'
+    };
+    fetch(new URL('/api/photos', galleryApi), { headers: { Accept: 'application/json' } })
+      .then(response => {
+        if (!response.ok) throw new Error('Gallery API unavailable');
+        return response.json();
+      })
+      .then(payload => {
+        if (!Array.isArray(payload.photos) || payload.photos.length === 0) return;
+        const fragment = document.createDocumentFragment();
+        payload.photos.forEach(photo => {
+          if (!photo || !photo.id || !photo.url) return;
+          const image = document.createElement('img');
+          image.src = new URL(photo.url, galleryApi).href;
+          image.alt = photo.caption || emptyAlt[language] || emptyAlt.de;
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          image.dataset.photoId = photo.id;
+          fragment.appendChild(image);
+        });
+        if (fragment.childNodes.length) gallery.replaceChildren(fragment);
+      })
+      .catch(error => console.warn('LELYA DANCE gallery kept its static fallback:', error));
+  }
+
   const updateScrollButton = () => {
     if (scrollTopBtn) scrollTopBtn.style.display = window.scrollY > 420 ? 'block' : 'none';
   };
