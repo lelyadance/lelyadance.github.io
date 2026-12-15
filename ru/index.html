@@ -14,13 +14,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
- <div class="lang-dropdown">
-    <select id="lang-select">
-      <option value="ru">RU</option>
-      <option value="ua">UA</option>
-      <option value="de">DE</option>
-    </select>
-  </div>
+ 
 
   <!-- Фон -->
   <div class="animated-bg"></div>
@@ -34,6 +28,7 @@
         <a href="#about">О студии</a><a href="#teachers">Педагоги</a><a href="#special">Особенности</a><a href="#gallery">Фото</a>
       </div>
       <a class="nav-cta" href="#contact">На пробное занятие ↗</a>
+      <nav class="language-switch" aria-label="Язык сайта"><a href="/" >UA</a><a href="/de/" >DE</a><a href="/ru/" aria-current="page">RU</a></nav>
     </nav>
     <div class="hero-inner">
     <div class="hero-content">
@@ -44,20 +39,16 @@
       <p class="intro">Создана семьёй хореографов с любовью к детям и искусству!  
       Детская студия танца для детей от 3 до 10 лет!</p>      
       <div class="hero-buttons">
-        <a href="#contact" class="btn pulse">Записаться</a>
-        <a href="#about" class="btn secondary">О нас</a>
-        <a href="#teachers" class="btn secondary">Наши педагоги</a>
-        <a href="#special" class="btn secondary">Наша особенность</a>
-        <a href="#gallery" class="btn secondary">Наши фото</a>
+        <a href="#contact" class="btn pulse">На пробное занятие ↗</a>
+        <a href="#gallery" class="btn secondary">Фото студии</a>
       </div>
     </div>
     <div class="hero-visual" aria-label="LELYA DANCE — настоящие моменты из студии">
+      <div class="hero-visual-label">ЗДЕСЬ НАЧИНАЕТСЯ ТАНЕЦ</div>
+      <div class="hero-visual-mark" aria-hidden="true">✳ ✦</div>
       <img class="hero-photo-main" src="../images/photo1.jpg" alt="Дети студии LELYA DANCE на творческом занятии" fetchpriority="high">
       <img class="hero-photo-small" src="../images/photo2.jpg" alt="Дети LELYA DANCE на выступлении" loading="lazy">
-      <img class="hero-mascot" src="../images/ballerina.png" alt="" aria-hidden="true">
-      <div class="hero-sticker">ЗДЕСЬ ЖИВЁТ<br>РАДОСТЬ<br>ТАНЦА</div>
-      <span class="hero-spark one" aria-hidden="true">✳</span>
-      <span class="hero-spark two" aria-hidden="true">✦</span>
+      <div class="hero-mascot-card"><img class="hero-mascot" src="../images/ballerina.png" alt="" aria-hidden="true"><span class="hero-mascot-caption">Привет! Я Леля</span></div>
     </div>
     </div>
   </header>
