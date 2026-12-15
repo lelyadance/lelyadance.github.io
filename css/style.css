@@ -218,7 +218,7 @@ body{background:var(--cream);font-family:'DM Sans',sans-serif}
 .nav-cta:hover{background:var(--lemon)}
 /* Compact segmented language switch — clear labels, no native select UI */
 .lang-dropdown{position:static;z-index:auto;display:flex;align-items:center;margin-left:4px}
-.language-switch{display:inline-flex;align-items:center;gap:3px;padding:4px;border:1px solid rgba(255,255,255,.27);border-radius:999px;background:rgba(255,255,255,.09);backdrop-filter:blur(12px)}
+.language-switch{margin-left:4px;display:inline-flex;align-items:center;gap:3px;padding:4px;border:1px solid rgba(255,255,255,.27);border-radius:999px;background:rgba(255,255,255,.09);backdrop-filter:blur(12px)}
 .language-switch a{display:grid;place-items:center;min-width:36px;height:31px;padding:0 8px;border-radius:999px;color:rgba(255,255,255,.72);font-size:.68rem;font-weight:900;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s,transform .2s}
 .language-switch a:hover{color:#fff;transform:translateY(-1px)}
 .language-switch a[aria-current="page"]{background:var(--lemon);color:#32104f;box-shadow:0 3px 10px rgba(0,0,0,.13)}
