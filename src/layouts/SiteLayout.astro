@@ -35,6 +35,6 @@ const canonical = new URL(meta.path, Astro.site);
   </head>
   <body>
     <slot />
-    <script src="/assets/js/script.js"></script>
+    <script is:inline src="/assets/js/script.js"></script>
   </body>
 </html>

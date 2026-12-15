@@ -1,8 +1,5 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import LocalizedPage from '../components/LocalizedPage.astro';
-import content from '../content/pages/uk.html?raw';
+import SitePage from '../components/SitePage.astro';
+import page from '../data/pages/uk.json';
 ---
-<SiteLayout lang="uk">
-  <LocalizedPage content={content} />
-</SiteLayout>
+<SitePage lang="uk" chunks={page} />

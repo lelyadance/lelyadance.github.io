@@ -32,6 +32,7 @@ jobs:
           test -f dist/zauberland/index.html
           test -f dist/assets/css/style.css
           test -f dist/assets/js/script.js
-          grep -q 'formspree.io/f/meorjvod' dist/index.html
-          grep -q 'formspree.io/f/meorjvod' dist/de/index.html
-          grep -q 'formspree.io/f/meorjvod' dist/ru/index.html
+          grep -q 'id="contact-form"' dist/index.html
+          grep -q 'id="contact-form"' dist/de/index.html
+          grep -q 'id="contact-form"' dist/ru/index.html
+          grep -q 'formspree.io/f/meorjvod' dist/assets/js/script.js
