@@ -1,5 +1,8 @@
 ---
-// Russian page bridge. Public URL remains /ru/.
-import page from '../../../ru/index.html?raw';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import LocalizedPage from '../../components/LocalizedPage.astro';
+import content from '../../content/pages/ru.html?raw';
 ---
-<Fragment set:html={page} />
+<SiteLayout lang="ru">
+  <LocalizedPage content={content} />
+</SiteLayout>
