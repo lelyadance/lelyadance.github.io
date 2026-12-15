@@ -33,8 +33,7 @@ jobs:
       - name: Build Astro site
         run: npm run build
       - name: Copy existing static assets and Zauberland
-        run: |
-          cp -R assets images img zauberland dist/
+        run: cp -R assets images img zauberland dist/
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
