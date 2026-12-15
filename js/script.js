@@ -40,7 +40,12 @@
         form.reset();
         if (modal) { modal.style.display = 'flex'; if (closeBtn) closeBtn.focus(); }
       } catch (error) {
-        window.alert('Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.');
+        const messages = {
+          de: 'Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.',
+          ru: 'Не удалось отправить заявку. Пожалуйста, попробуйте ещё раз позже.',
+          uk: 'Не вдалося надіслати заявку. Будь ласка, спробуйте ще раз пізніше.'
+        };
+        window.alert(messages[document.documentElement.lang] || messages.de);
       } finally {
         if (submit) { submit.disabled = false; submit.textContent = originalLabel; }
       }
