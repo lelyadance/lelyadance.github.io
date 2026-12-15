@@ -52,6 +52,24 @@
     });
   }
 
+  // Reveal sections gently as they enter the viewport.
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const revealItems = document.querySelectorAll('section h2, .studio-block, .teacher-block, .special-block, .gallery-grid img');
+    document.documentElement.classList.add('reveal-ready');
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('reveal', 'is-visible');
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach(item => {
+      item.classList.add('reveal');
+      observer.observe(item);
+    });
+  }
+
   const updateScrollButton = () => {
     if (scrollTopBtn) scrollTopBtn.style.display = window.scrollY > 420 ? 'block' : 'none';
   };
