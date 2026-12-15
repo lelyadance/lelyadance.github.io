@@ -368,7 +368,16 @@ export default {
       return media(request, env, id, url.origin);
     }
     if (request.method === "POST" && url.pathname === "/telegram/webhook") return handleWebhook(request, env);
-    if (url.pathname === "/health") return json({ ok: true, service: "lelya-photo-manager", storage: "telegram" });
+    if (url.pathname === "/health") return json({
+      ok: true,
+      service: "lelya-photo-manager",
+      storage: "telegram",
+      configuration: {
+        telegramBotToken: Boolean(env.TELEGRAM_BOT_TOKEN),
+        telegramWebhookSecret: Boolean(env.TELEGRAM_WEBHOOK_SECRET),
+        adminTelegramIds: Boolean(env.ADMIN_TELEGRAM_IDS)
+      }
+    });
     return new Response("Not found", { status: 404 });
   }
 };
