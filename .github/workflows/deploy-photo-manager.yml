@@ -41,7 +41,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           workingDirectory: cloudflare/photo-manager
-          command: d1 migrations apply lelya-photo-manager --remote --yes
+          command: d1 migrations apply lelya-photo-manager --remote --force
 
       - name: Deploy photo manager Worker
         uses: cloudflare/wrangler-action@v3
