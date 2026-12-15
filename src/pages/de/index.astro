@@ -1,5 +1,8 @@
 ---
-// German page bridge. Public URL remains /de/.
-import page from '../../../de/index.html?raw';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import LocalizedPage from '../../components/LocalizedPage.astro';
+import content from '../../content/pages/de.html?raw';
 ---
-<Fragment set:html={page} />
+<SiteLayout lang="de">
+  <LocalizedPage content={content} />
+</SiteLayout>
