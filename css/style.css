@@ -182,7 +182,7 @@ footer .social-links a:hover { color:#fff; transform:translateY(-3px); }
   .tagline, .intro { margin-left:auto; margin-right:auto; }
   .hero-buttons { justify-content:center; }
   .hero-buttons .btn { min-width:44%; padding:12px 14px; font-size:.74rem; }
-  .hero-mascot { width:230px; max-height:300px; right:50%; bottom:-12px; transform:translateX(50%); }
+  .hero-mascot { width:230px; max-height:300px; right:calc(50% - 115px); bottom:-12px; transform:none; }
   section { padding:68px 18px; }
   section h2 { text-align:center; margin-bottom:28px; }
   .studio-block, .special-block { padding:24px 20px; }
