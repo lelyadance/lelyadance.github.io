@@ -37,21 +37,6 @@ const answerCallback = (env, callbackId, text) => telegram(env, "answerCallbackQ
   text: text || ""
 });
 
-const sendStoredPhoto = async (env, chatId, photo) => {
-  const object = await env.PHOTOS.get(photo.object_key);
-  if (!object) throw new Error("Файл фотографии не найден в хранилище.");
-  const category = CATEGORIES.find(item => item[0] === photo.category);
-  const caption = (category ? category[1] + (photo.caption ? " · " + photo.caption : "") : photo.caption).slice(0, 1000);
-  const form = new FormData();
-  form.set("chat_id", String(chatId));
-  form.append("photo", new Blob([await object.arrayBuffer()], { type: photo.mime_type }), "lelya-photo");
-  form.set("caption", caption);
-  form.set("reply_markup", JSON.stringify(keyboard([[{ text: "Удалить фотографию", callback_data: "delete:" + photo.id }]])));
-  const response = await fetch("https://api.telegram.org/bot" + env.TELEGRAM_BOT_TOKEN + "/sendPhoto", { method: "POST", body: form });
-  const result = await response.json();
-  if (!response.ok || !result.ok) throw new Error("Telegram API: " + (result.description || response.status));
-};
-
 const isAdmin = (env, userId) => {
   const allowed = String(env.ADMIN_TELEGRAM_IDS || "").split(",").map(value => value.trim()).filter(Boolean);
   return allowed.includes(String(userId));
@@ -77,30 +62,20 @@ async function saveIncomingPhoto(env, message) {
   const photos = message.photo || [];
   const best = photos[photos.length - 1];
   if (!best || !best.file_id) throw new Error("Не удалось определить фотографию.");
-  const fileInfo = await telegram(env, "getFile", { file_id: best.file_id });
-  if (!fileInfo.file_path) throw new Error("Telegram не вернул путь к файлу.");
-  const fileResponse = await fetch("https://api.telegram.org/file/bot" + env.TELEGRAM_BOT_TOKEN + "/" + fileInfo.file_path);
-  if (!fileResponse.ok) throw new Error("Не удалось скачать фотографию из Telegram.");
-  const mimeType = (fileResponse.headers.get("content-type") || "image/jpeg").split(";")[0].toLowerCase();
-  const extensions = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
-  if (!extensions[mimeType]) throw new Error("Поддерживаются только JPG, PNG и WebP.");
-  const buffer = await fileResponse.arrayBuffer();
-  if (buffer.byteLength > 9 * 1024 * 1024) throw new Error("Файл больше 9 МБ. Отправь фото как обычное сжатое изображение.");
+  // Telegram's hosted Bot API currently permits downloading files up to 20 MB.
+  if (best.file_size && best.file_size > 20 * 1024 * 1024) {
+    throw new Error("Фотография превышает лимит Telegram Bot API для скачивания (20 МБ). Отправь её как обычное фото.");
+  }
   const id = crypto.randomUUID();
-  const objectKey = "photos/" + id + "." + extensions[mimeType];
-  await env.PHOTOS.put(objectKey, buffer, {
-    httpMetadata: { contentType: mimeType, cacheControl: "public, max-age=86400" },
-    customMetadata: { photoId: id }
-  });
+  // object_key is retained as a legacy non-null database column from migration 0001.
+  // No R2 bucket or object is used; the Telegram file_id is the source of truth.
   await env.DB.prepare(
-    "INSERT INTO photos (id, object_key, mime_type, category, caption, status, created_at) VALUES (?, ?, ?, ?, ?, 'draft', ?)"
-  ).bind(id, objectKey, mimeType, "other", "", new Date().toISOString()).run();
+    "INSERT INTO photos (id, object_key, mime_type, telegram_file_id, category, caption, status, created_at) VALUES (?, ?, ?, ?, ?, ?, 'draft', ?)"
+  ).bind(id, "telegram:" + best.file_id, "image/jpeg", best.file_id, "other", "", new Date().toISOString()).run();
   return id;
 }
 
 async function clearDraft(env, id, userId) {
-  const row = await env.DB.prepare("SELECT object_key FROM photos WHERE id = ? AND status = 'draft'").bind(id).first();
-  if (row) await env.PHOTOS.delete(row.object_key);
   await env.DB.prepare("UPDATE photos SET status = 'deleted' WHERE id = ? AND status = 'draft'").bind(id).run();
   await env.DB.prepare("DELETE FROM admin_sessions WHERE telegram_user_id = ? AND draft_photo_id = ?").bind(String(userId), id).run();
 }
@@ -118,6 +93,18 @@ async function publishPhoto(env, id, userId) {
     .bind(new Date().toISOString(), id).run();
   await env.DB.prepare("DELETE FROM admin_sessions WHERE telegram_user_id = ? AND draft_photo_id = ?").bind(String(userId), id).run();
   return true;
+}
+
+async function sendStoredPhoto(env, chatId, photo) {
+  if (!photo.telegram_file_id) throw new Error("У фотографии нет Telegram file_id.");
+  const category = CATEGORIES.find(item => item[0] === photo.category);
+  const caption = (category ? category[1] + (photo.caption ? " · " + photo.caption : "") : photo.caption).slice(0, 1000);
+  await telegram(env, "sendPhoto", {
+    chat_id: chatId,
+    photo: photo.telegram_file_id,
+    caption,
+    reply_markup: keyboard([[{ text: "Удалить фотографию", callback_data: "delete:" + photo.id }]])
+  });
 }
 
 async function handlePhoto(env, message) {
@@ -143,16 +130,14 @@ async function handleText(env, message) {
 
   if (text === "/photos") {
     const result = await env.DB.prepare(
-      "SELECT id, object_key, mime_type, category, caption, published_at FROM photos WHERE status = 'published' ORDER BY published_at DESC LIMIT 10"
+      "SELECT id, telegram_file_id, category, caption, published_at FROM photos WHERE status = 'published' ORDER BY published_at DESC LIMIT 10"
     ).all();
     if (!result.results.length) {
       await sendMessage(env, chatId, "Пока нет опубликованных фотографий.");
       return;
     }
     await sendMessage(env, chatId, "Последние опубликованные фотографии (до 10):");
-    for (const photo of result.results) {
-      await sendStoredPhoto(env, chatId, photo);
-    }
+    for (const photo of result.results) await sendStoredPhoto(env, chatId, photo);
     return;
   }
 
@@ -168,12 +153,10 @@ async function handleText(env, message) {
     await sendMessage(env, chatId, "Сначала отправь фотографию. Команда /help покажет доступные действия.");
     return;
   }
-
   if (text.length > 240) {
     await sendMessage(env, chatId, "Подпись слишком длинная. Максимум — 240 символов.");
     return;
   }
-
   await env.DB.prepare("UPDATE photos SET caption = ? WHERE id = ? AND status = 'draft'")
     .bind(text, session.draft_photo_id).run();
   await sendMessage(env, chatId,
@@ -204,7 +187,7 @@ async function handleCallback(env, callback) {
     await setSession(env, userId, id);
     await answerCallback(env, callback.id, "Категория выбрана.");
     await sendMessage(env, chatId,
-      "Теперь отправь подпись к фотографии одним сообщением. Если подпись не нужна, отправь /skip. Отмена — /cancel.",
+      "Теперь отправь подпись к фотографии одним сообщением. Если подпись не нужна, отправь /skip. Отмена — /cancel."
     );
     return;
   }
@@ -212,7 +195,7 @@ async function handleCallback(env, callback) {
   if (action === "cancel" && id) {
     await clearDraft(env, id, userId);
     await answerCallback(env, callback.id, "Фотография отменена.");
-    await sendMessage(env, chatId, "Черновик удалён и не будет опубликован.");
+    await sendMessage(env, chatId, "Черновик отменён и не будет опубликован.");
     return;
   }
 
@@ -226,15 +209,12 @@ async function handleCallback(env, callback) {
   }
 
   if (action === "delete" && id) {
-    const row = await env.DB.prepare("SELECT object_key FROM photos WHERE id = ? AND status = 'published'").bind(id).first();
-    if (!row) {
-      await answerCallback(env, callback.id, "Фотография уже удалена.");
-      return;
-    }
-    await env.PHOTOS.delete(row.object_key);
-    await env.DB.prepare("UPDATE photos SET status = 'deleted' WHERE id = ?").bind(id).run();
-    await answerCallback(env, callback.id, "Фотография удалена.");
-    await sendMessage(env, chatId, "Фотография удалена из галереи. На сайте она исчезнет после обновления кэша.");
+    const result = await env.DB.prepare("UPDATE photos SET status = 'deleted' WHERE id = ? AND status = 'published'").bind(id).run();
+    const deleted = result.meta ? result.meta.changes > 0 : true;
+    await answerCallback(env, callback.id, deleted ? "Фотография удалена." : "Фотография уже удалена.");
+    await sendMessage(env, chatId, deleted
+      ? "Фотография удалена из галереи. Она больше не будет выдаваться сайту."
+      : "Фотография уже была удалена.");
     return;
   }
 
@@ -262,9 +242,7 @@ async function handleWebhook(request, env) {
       await handleCallback(env, update.callback_query);
     } else if (update.message) {
       if (update.message.chat && update.message.chat.type !== "private") return json({ ok: true });
-      if (!isAdmin(env, update.message.from && update.message.from.id)) {
-        return json({ ok: true });
-      }
+      if (!isAdmin(env, update.message.from && update.message.from.id)) return json({ ok: true });
       if (update.message.photo) {
         await handlePhoto(env, update.message);
       } else if (update.message.text) {
@@ -318,20 +296,38 @@ async function publicPhotos(env) {
   });
 }
 
-async function media(request, env, id) {
+async function media(request, env, id, origin) {
   const row = await env.DB.prepare(
-    "SELECT object_key, mime_type FROM photos WHERE id = ? AND status = 'published'"
+    "SELECT telegram_file_id FROM photos WHERE id = ? AND status = 'published'"
   ).bind(id).first();
-  if (!row) return new Response("Not found", { status: 404 });
-  const object = await env.PHOTOS.get(row.object_key);
-  if (!object) return new Response("Not found", { status: 404 });
-  const headers = new Headers();
-  object.writeHttpMetadata(headers);
-  headers.set("content-type", row.mime_type);
-  headers.set("cache-control", "public, max-age=300, s-maxage=300");
-  headers.set("x-content-type-options", "nosniff");
-  headers.set("access-control-allow-origin", env.PUBLIC_SITE_ORIGIN || "https://lelyadance.github.io");
-  return new Response(request.method === "HEAD" ? null : object.body, { headers });
+  if (!row || !row.telegram_file_id) return new Response("Not found", { status: 404 });
+
+  // Check publication status before consulting cache so deleted photos cannot be served from edge cache.
+  const cache = caches.default;
+  const cacheKey = new Request(new URL("/_media-cache/" + id, origin).toString(), { method: "GET" });
+  let response = await cache.match(cacheKey);
+  if (!response) {
+    const fileInfo = await telegram(env, "getFile", { file_id: row.telegram_file_id });
+    if (!fileInfo.file_path) return new Response("Telegram file unavailable", { status: 502 });
+    const fileUrl = "https://api.telegram.org/file/bot" + env.TELEGRAM_BOT_TOKEN + "/" + fileInfo.file_path;
+    const upstream = await fetch(fileUrl);
+    if (!upstream.ok) return new Response("Telegram media unavailable", { status: 502 });
+    const contentType = upstream.headers.get("content-type") || "image/jpeg";
+    if (!/^image\/(jpeg|png|webp|gif)$/i.test(contentType)) return new Response("Unsupported media type", { status: 415 });
+    const headers = new Headers({
+      "content-type": contentType,
+      "cache-control": "public, max-age=300, s-maxage=86400",
+      "x-content-type-options": "nosniff",
+      "access-control-allow-origin": env.PUBLIC_SITE_ORIGIN || "https://lelyadance.github.io"
+    });
+    const length = upstream.headers.get("content-length");
+    if (length) headers.set("content-length", length);
+    response = new Response(upstream.body, { status: 200, headers });
+    await cache.put(cacheKey, response.clone());
+  }
+
+  if (request.method === "HEAD") return new Response(null, { status: response.status, headers: response.headers });
+  return response;
 }
 
 export default {
@@ -348,18 +344,14 @@ export default {
         }
       });
     }
-    if (request.method === "GET" && url.pathname === "/api/photos") {
-      return publicPhotos(env);
-    }
+    if (request.method === "GET" && url.pathname === "/api/photos") return publicPhotos(env);
     if ((request.method === "GET" || request.method === "HEAD") && url.pathname.startsWith("/media/")) {
       const id = url.pathname.slice("/media/".length);
       if (!/^[0-9a-f-]{36}$/i.test(id)) return new Response("Not found", { status: 404 });
-      return media(request, env, id);
+      return media(request, env, id, url.origin);
     }
-    if (request.method === "POST" && url.pathname === "/telegram/webhook") {
-      return handleWebhook(request, env);
-    }
-    if (url.pathname === "/health") return json({ ok: true, service: "lelya-photo-manager" });
+    if (request.method === "POST" && url.pathname === "/telegram/webhook") return handleWebhook(request, env);
+    if (url.pathname === "/health") return json({ ok: true, service: "lelya-photo-manager", storage: "telegram" });
     return new Response("Not found", { status: 404 });
   }
 };
