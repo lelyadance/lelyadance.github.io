@@ -5,6 +5,9 @@ interface Props { lang: SiteLanguage }
 const { lang } = Astro.props;
 const meta = siteMeta[lang];
 const canonical = new URL(meta.path, Astro.site);
+// GitHub Actions injects the commit SHA at build time. Changing the query
+// string makes Safari fetch fresh assets instead of reusing stale CSS/JS.
+const assetVersion = import.meta.env.PUBLIC_ASSET_VERSION ?? 'dev';
 ---
 <!doctype html>
 <html lang={meta.lang}>
@@ -30,11 +33,11 @@ const canonical = new URL(meta.path, Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href={`/assets/css/style.css?v=${assetVersion}`} />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <slot />
-    <script is:inline src="/assets/js/script.js"></script>
+    <script is:inline src={`/assets/js/script.js?v=${assetVersion}`}></script>
   </body>
 </html>

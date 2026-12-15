@@ -36,3 +36,9 @@ jobs:
           grep -q 'id="contact-form"' dist/de/index.html
           grep -q 'id="contact-form"' dist/ru/index.html
           grep -q 'formspree.io/f/meorjvod' dist/assets/js/script.js
+          grep -q 'style.css?v=' dist/index.html
+          grep -q 'script.js?v=' dist/index.html
+          grep -q 'style.css?v=' dist/de/index.html
+          grep -q 'script.js?v=' dist/de/index.html
+          grep -q 'style.css?v=' dist/ru/index.html
+          grep -q 'script.js?v=' dist/ru/index.html
