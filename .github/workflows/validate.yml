@@ -22,6 +22,8 @@ jobs:
         run: npm install
       - name: Build Astro site
         run: npm run build
+      - name: Check Cloudflare Worker syntax
+        run: node --check cloudflare/photo-manager/src/index.js
       - name: Copy static assets and standalone microsite
         run: cp -R assets images img zauberland dist/
       - name: Verify published routes and critical assets
