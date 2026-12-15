@@ -192,3 +192,126 @@ footer .social-links a:hover{color:var(--lemon);transform:translateY(-4px) rotat
  .hero-mascot{animation:none}
  .reveal-ready .reveal{opacity:1;transform:none}
 }
+
+
+/* =========================================================
+   LELYA DANCE v3 — THE LITTLE DANCE THEATRE
+   Clear composition: decoration has its own space, never
+   floats over copy or faces. A brighter editorial palette.
+   ========================================================= */
+:root{
+ --violet:#6426a5;--violet-dark:#32104f;--violet-mid:#8a4ac5;
+ --lilac:#d8b8ff;--lilac-pale:#f4eaff;--pink:#ff8fbd;
+ --peach:#ffb77d;--lemon:#ffe66f;--mint:#a9ebd0;
+ --cream:#fffaf4;--ink:#281a36;--muted:#6f6479;
+ --line:rgba(66,27,105,.14);--shadow:0 22px 60px rgba(48,17,79,.14);
+}
+body{background:var(--cream);font-family:'DM Sans',sans-serif}
+.hero{min-height:0;padding:0 30px 76px;background:#32104f;overflow:hidden}
+.hero:before{background:radial-gradient(ellipse at 86% 20%,rgba(255,143,189,.28),transparent 28%),radial-gradient(ellipse at 12% 90%,rgba(169,235,208,.16),transparent 34%),linear-gradient(125deg,#32104f 0%,#512080 55%,#6e35a6 100%)}
+.hero:after{width:580px;height:580px;right:-260px;top:170px;border-color:rgba(255,255,255,.1);box-shadow:0 0 0 42px rgba(255,255,255,.025),0 0 0 84px rgba(255,255,255,.018)}
+.site-nav{width:min(1240px,100%);height:100px;padding:0;gap:26px}
+.brand-mark{font-size:1.22rem}
+.nav-links{gap:24px}
+.nav-links a{font-size:.8rem}
+.nav-cta{padding:12px 19px;background:var(--pink);color:#32104f}
+.nav-cta:hover{background:var(--lemon)}
+/* Compact segmented language switch — clear labels, no native select UI */
+.lang-dropdown{position:static;z-index:auto;display:flex;align-items:center;margin-left:4px}
+.language-switch{display:inline-flex;align-items:center;gap:3px;padding:4px;border:1px solid rgba(255,255,255,.27);border-radius:999px;background:rgba(255,255,255,.09);backdrop-filter:blur(12px)}
+.language-switch a{display:grid;place-items:center;min-width:36px;height:31px;padding:0 8px;border-radius:999px;color:rgba(255,255,255,.72);font-size:.68rem;font-weight:900;letter-spacing:.04em;text-decoration:none;transition:background .2s,color .2s,transform .2s}
+.language-switch a:hover{color:#fff;transform:translateY(-1px)}
+.language-switch a[aria-current="page"]{background:var(--lemon);color:#32104f;box-shadow:0 3px 10px rgba(0,0,0,.13)}
+.hero-inner{width:min(1240px,100%);grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(34px,5vw,76px);padding-top:48px}
+.hero-content{z-index:1;max-width:590px;padding:28px 0}
+.hero-kicker{border:0;background:rgba(255,255,255,.1);color:#ffe8f2;letter-spacing:.15em}
+.hero-kicker:before{background:var(--mint);box-shadow:0 0 0 5px rgba(169,235,208,.14)}
+.hero h1{font-size:clamp(4.4rem,7.8vw,7.6rem);line-height:.88;letter-spacing:-.09em}
+.hero h1:after{width:112px;height:10px;margin-top:24px;background:var(--lemon);transform:rotate(-5deg)}
+.tagline{color:var(--pink);font-size:clamp(1.2rem,2vw,1.55rem)}
+.intro{max-width:470px;font-size:1.02rem;line-height:1.8}
+.hero-buttons{gap:12px}
+.hero-buttons .btn{min-height:52px;padding:14px 23px}
+.hero-buttons .btn.secondary{border-color:rgba(255,255,255,.38)}
+/* Photo stage: every visual has a reserved grid cell; nothing overlaps. */
+.hero-visual{min-height:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,.48fr);grid-template-rows:76px minmax(280px,350px) 132px;grid-template-areas:"label spark" "main main" "small mascot";align-items:stretch;gap:14px;padding:8px 0 0}
+.hero-visual-label{grid-area:label;display:flex;align-items:center;gap:10px;align-self:center;color:#fff;font:900 .76rem 'Nunito',sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.hero-visual-label:before{content:"";width:32px;height:4px;border-radius:9px;background:var(--pink)}
+.hero-visual-mark{grid-area:spark;display:flex;align-items:center;justify-content:flex-end;color:var(--lemon);font:900 1.8rem 'Nunito',sans-serif;letter-spacing:.1em}
+.hero-photo-main{grid-area:main;position:relative;inset:auto;width:100%;height:100%;min-height:0;border:9px solid #fff;border-radius:48% 48% 28px 28px;object-fit:cover;transform:none;box-shadow:0 25px 55px rgba(15,4,27,.28)}
+.hero-photo-small{grid-area:small;position:relative;inset:auto;width:100%;height:100%;min-height:0;border:6px solid #fff;border-radius:22px;object-fit:cover;transform:rotate(-3deg);box-shadow:0 13px 30px rgba(15,4,27,.2)}
+.hero-mascot-card{grid-area:mascot;display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:8px 10px;border:2px solid rgba(255,255,255,.88);border-radius:24px;background:var(--lemon);color:#32104f;text-align:center;box-shadow:0 12px 28px rgba(15,4,27,.16)}
+.hero-mascot{position:static;width:60px;max-height:105px;height:auto;object-fit:contain;filter:brightness(0) saturate(100%) invert(13%) sepia(35%) saturate(2415%) hue-rotate(239deg) brightness(87%) contrast(100%);opacity:1;transform:none;animation:mascot-pop .9s cubic-bezier(.2,.8,.2,1) .15s both}
+.hero-mascot-caption{max-width:76px;font:900 .72rem/1.12 'Nunito',sans-serif}
+.hero-sticker,.hero-spark{display:none!important}
+@keyframes mascot-pop{0%{opacity:0;transform:translateY(12px) rotate(-8deg) scale(.9)}100%{opacity:1;transform:none}}
+.dance-ribbon{background:var(--lemon);color:#32104f;padding:17px 12px;font-size:.82rem}
+.dance-ribbon b{color:#e54e91}
+section{padding:104px 30px}
+section h2{font-size:clamp(2.6rem,5vw,4.35rem)}
+.studio{background:#f1e5ff}
+.studio:before{color:rgba(100,38,165,.09)}
+.studio-block{border:0;border-radius:30px 30px 30px 8px;box-shadow:0 15px 38px rgba(67,35,105,.07)}
+.studio-block:nth-of-type(2){background:#fff0f5}
+.studio-block:nth-of-type(3){background:#fff6dd}
+.studio-block:nth-of-type(4){background:#e8f9f0}
+.teachers{background:#fffaf4}
+.teacher-block{border:0;border-radius:32px 32px 8px 32px;box-shadow:0 15px 40px rgba(62,27,99,.09)}
+.teacher-photo{border-color:#f4eaff}
+.special{background:#ffb4d0;background-image:radial-gradient(circle at 92% 10%,rgba(255,255,255,.4) 0 100px,transparent 101px),radial-gradient(circle at 8% 95%,rgba(255,255,255,.3) 0 130px,transparent 131px)}
+.special-block{border:2px solid rgba(255,255,255,.8);border-radius:30px 8px 30px 30px}
+.gallery{background:#fff}
+.gallery-grid{gap:22px}
+.gallery-grid img{border:8px solid #fff;border-radius:32px 32px 8px 32px}
+.maps{background:#b8efd8}
+.map-container{border:8px solid #fff;border-radius:32px}
+.contact{background:#32104f}
+.contact form{border-radius:32px 8px 32px 32px}
+.btn{background:var(--lemon)}
+.btn.secondary{background:rgba(255,255,255,.1)}
+@media(max-width:980px){
+ .site-nav{gap:14px}.nav-links{gap:13px}.nav-links a{font-size:.7rem}
+ .hero-inner{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:25px}
+ .hero-visual{grid-template-rows:65px minmax(250px,310px) 118px}
+ .hero-mascot{width:48px}
+}
+@media(max-width:700px){
+ .hero{padding:0 18px 48px}
+ .site-nav{height:82px;gap:8px;padding-right:0}
+ .brand-mark{font-size:.96rem;gap:6px}
+ .brand-mark .brand-star{width:29px;height:29px}
+ .nav-links{display:none}
+ .nav-cta{margin-left:auto;padding:10px 12px;font-size:.68rem}
+ .lang-dropdown{margin-left:0}
+ .language-switch{gap:1px;padding:3px}
+ .language-switch a{min-width:30px;height:29px;padding:0 6px;font-size:.62rem}
+ .hero-inner{grid-template-columns:1fr;gap:22px;padding-top:12px}
+ .hero-content{text-align:center;padding:20px 0 0}
+ .hero-kicker{font-size:.6rem;margin-bottom:17px}
+ .hero h1{font-size:clamp(4rem,17vw,6.1rem)}
+ .hero h1:after{margin:19px auto 0}
+ .tagline,.intro{margin-left:auto;margin-right:auto}
+ .hero-buttons{justify-content:center}
+ .hero-buttons .btn{min-width:0;flex:1 1 auto;padding:12px 16px}
+ .hero-visual{width:min(520px,100%);margin:0 auto;grid-template-columns:minmax(0,1fr) 116px;grid-template-rows:48px 270px 112px;gap:10px}
+ .hero-visual-label{font-size:.62rem}
+ .hero-photo-main{border-width:7px;border-radius:46% 46% 22px 22px}
+ .hero-photo-small{border-width:5px;border-radius:18px}
+ .hero-mascot-card{border-radius:18px;padding:6px}
+ .hero-mascot{width:43px;max-height:86px}
+ .hero-mascot-caption{font-size:.62rem}
+ .dance-ribbon{font-size:.66rem;padding:13px 5px;letter-spacing:.04em}
+ .dance-ribbon span{margin:0 6px}
+ section{padding:72px 18px}
+ section h2{font-size:clamp(2.3rem,11vw,3.3rem)}
+ .gallery-grid{gap:10px}
+}
+@media(max-width:390px){
+ .brand-mark{font-size:.82rem}
+ .nav-cta{font-size:.61rem;padding:9px 9px}
+ .language-switch a{min-width:27px;padding:0 4px;font-size:.58rem}
+ .hero-visual{grid-template-columns:minmax(0,1fr) 98px;grid-template-rows:44px 235px 102px}
+ .hero-mascot{width:36px}
+ .hero-mascot-caption{font-size:.56rem}
+}
+@media(prefers-reduced-motion:reduce){.hero-mascot{animation:none}}
