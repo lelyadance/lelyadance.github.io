@@ -4,18 +4,6 @@
   const modal = document.getElementById('success-modal');
   const closeBtn = document.getElementById('close-modal');
   const scrollTopBtn = document.getElementById('scrollTopBtn');
-  const langSelect = document.getElementById('lang-select');
-
-  // Language links are rooted at the GitHub Pages site, regardless of current folder.
-  if (langSelect) {
-    const current = document.documentElement.lang.toLowerCase();
-    langSelect.value = current === 'de' ? 'de' : current === 'ru' ? 'ru' : 'ua';
-    langSelect.addEventListener('change', () => {
-      const destinations = { ua: '/', de: '/de/', ru: '/ru/' };
-      window.location.href = destinations[langSelect.value] || '/';
-    });
-  }
-
   const closeModal = () => { if (modal) modal.style.display = 'none'; };
   if (closeBtn) closeBtn.addEventListener('click', closeModal);
   if (modal) {
