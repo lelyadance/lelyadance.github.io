@@ -1,0 +1,5 @@
+---
+// Compatibility bridge: preserve the existing Ukrainian page during migration.
+import page from '../../index.html?raw';
+---
+<Fragment set:html={page} />
