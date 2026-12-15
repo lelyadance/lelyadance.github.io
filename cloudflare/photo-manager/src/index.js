@@ -312,8 +312,25 @@ async function media(request, env, id, origin) {
     const fileUrl = "https://api.telegram.org/file/bot" + env.TELEGRAM_BOT_TOKEN + "/" + fileInfo.file_path;
     const upstream = await fetch(fileUrl);
     if (!upstream.ok) return new Response("Telegram media unavailable", { status: 502 });
-    const contentType = upstream.headers.get("content-type") || "image/jpeg";
-    if (!/^image\/(jpeg|png|webp|gif)$/i.test(contentType)) return new Response("Unsupported media type", { status: 415 });
+    // Telegram's file endpoint may label valid image bytes as application/octet-stream.
+    // Detect the actual format from the file signature instead of trusting that header.
+    const bytes = await upstream.arrayBuffer();
+    const view = new Uint8Array(bytes);
+    const starts = (...signature) => signature.every((value, index) => view[index] === value);
+    let contentType = null;
+    if (starts(0xff, 0xd8, 0xff)) contentType = "image/jpeg";
+    else if (starts(0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a)) contentType = "image/png";
+    else if (starts(0x47, 0x49, 0x46, 0x38, 0x37, 0x61) || starts(0x47, 0x49, 0x46, 0x38, 0x39, 0x61)) contentType = "image/gif";
+    else if (view.length >= 12 && starts(0x52, 0x49, 0x46, 0x46) &&
+      view[8] === 0x57 && view[9] === 0x45 && view[10] === 0x42 && view[11] === 0x50) contentType = "image/webp";
+    if (!contentType) {
+      console.error("Telegram returned an unrecognized media payload", {
+        contentType: upstream.headers.get("content-type"),
+        filePath: fileInfo.file_path,
+        bytes: view.length
+      });
+      return new Response("Telegram did not return a supported image", { status: 415 });
+    }
     const headers = new Headers({
       "content-type": contentType,
       "cache-control": "public, max-age=300, s-maxage=86400",
@@ -322,7 +339,7 @@ async function media(request, env, id, origin) {
     });
     const length = upstream.headers.get("content-length");
     if (length) headers.set("content-length", length);
-    response = new Response(upstream.body, { status: 200, headers });
+    response = new Response(bytes, { status: 200, headers });
     await cache.put(cacheKey, response.clone());
   }
 
