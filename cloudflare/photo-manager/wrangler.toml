@@ -2,10 +2,6 @@ name = "lelya-photo-manager"
 main = "src/index.js"
 compatibility_date = "2026-12-15"
 
-[[r2_buckets]]
-binding = "PHOTOS"
-bucket_name = "lelya-dance-photos"
-
 [[d1_databases]]
 binding = "DB"
 database_name = "lelya-photo-manager"
