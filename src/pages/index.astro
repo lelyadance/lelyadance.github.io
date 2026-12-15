@@ -1,5 +1,8 @@
 ---
-// Compatibility bridge: preserve the existing Ukrainian page during migration.
-import page from '../../index.html?raw';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LocalizedPage from '../components/LocalizedPage.astro';
+import content from '../content/pages/uk.html?raw';
 ---
-<Fragment set:html={page} />
+<SiteLayout lang="uk">
+  <LocalizedPage content={content} />
+</SiteLayout>
