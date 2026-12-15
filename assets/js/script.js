@@ -41,7 +41,8 @@
   }
 
   // Reveal sections gently as they enter the viewport.
-  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const isTouchLayout = window.matchMedia('(max-width: 700px), (hover: none) and (pointer: coarse)').matches;
+  if (!isTouchLayout && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const revealItems = document.querySelectorAll('section h2, .studio-block, .teacher-block, .special-block, .gallery-grid img');
     document.documentElement.classList.add('reveal-ready');
     const observer = new IntersectionObserver((entries, currentObserver) => {
