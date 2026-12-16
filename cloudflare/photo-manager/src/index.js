@@ -37,10 +37,16 @@ const answerCallback = (env, callbackId, text) => telegram(env, "answerCallbackQ
   text: text || ""
 });
 
-const isAdmin = (env, userId) => {
-  const allowed = String(env.ADMIN_TELEGRAM_IDS || "").split(",").map(value => value.trim()).filter(Boolean);
-  return allowed.includes(String(userId));
-};
+const ownerIds = env => String(env.ADMIN_TELEGRAM_IDS || "").split(",").map(value => value.trim()).filter(Boolean);
+const isOwner = (env, userId) => ownerIds(env).includes(String(userId));
+
+async function isAdmin(env, userId) {
+  if (isOwner(env, userId)) return true;
+  const row = await env.DB.prepare(
+    "SELECT telegram_user_id FROM photo_admins WHERE telegram_user_id = ? AND status = 'active'"
+  ).bind(String(userId)).first();
+  return Boolean(row);
+}
 
 const keyboard = rows => ({ inline_keyboard: rows });
 
@@ -55,6 +61,94 @@ const confirmKeyboard = id => keyboard([
   [{ text: "Проверено — опубликовать", callback_data: "publish:" + id }],
   [{ text: "Отменить", callback_data: "cancel:" + id }]
 ]);
+const adminRequestKeyboard = userId => keyboard([[
+  { text: "Одобрить", callback_data: "admin:approve:" + userId },
+  { text: "Отклонить", callback_data: "admin:reject:" + userId }
+]]);
+
+async function handleAccessRequest(env, message) {
+  const user = message.from || {};
+  const userId = String(user.id);
+  const existing = await env.DB.prepare("SELECT status FROM photo_admins WHERE telegram_user_id = ?").bind(userId).first();
+  if (existing && existing.status === "pending") {
+    await sendMessage(env, message.chat.id, "Твой запрос уже отправлен владельцу студии. Дождись подтверждения.");
+    return;
+  }
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    "INSERT INTO photo_admins (telegram_user_id, username, first_name, status, created_at, updated_at) VALUES (?, ?, ?, 'pending', ?, ?) ON CONFLICT(telegram_user_id) DO UPDATE SET username = excluded.username, first_name = excluded.first_name, status = 'pending', updated_at = excluded.updated_at"
+  ).bind(userId, user.username || null, user.first_name || null, now, now).run();
+
+  await sendMessage(env, message.chat.id, "Запрос на доступ отправлен владельцу LELYA DANCE. После одобрения ты сможешь отправлять фотографии боту.");
+  const displayName = [user.first_name, user.last_name].filter(Boolean).join(" ") || "Без имени";
+  const username = user.username ? "@" + user.username : "не указан";
+  const notice = "Новый запрос на доступ к фотогалерее LELYA DANCE\n\nИмя: " + displayName +
+    "\nUsername: " + username + "\nTelegram ID: " + userId;
+  for (const ownerId of ownerIds(env)) {
+    try { await sendMessage(env, ownerId, notice, adminRequestKeyboard(userId)); }
+    catch (error) { console.error("Could not notify gallery owner", safeError(error)); }
+  }
+}
+
+async function handleAdmins(env, chatId) {
+  const result = await env.DB.prepare(
+    "SELECT telegram_user_id, username, first_name, status FROM photo_admins WHERE status IN ('pending', 'active') ORDER BY CASE status WHEN 'pending' THEN 0 ELSE 1 END, created_at ASC"
+  ).all();
+  if (!result.results.length) {
+    await sendMessage(env, chatId, "Дополнительных администраторов пока нет. Попроси человека открыть бота и отправить /start.");
+    return;
+  }
+  const buttons = [];
+  const lines = ["Управление доступом к фотогалерее:", ""];
+  for (const admin of result.results) {
+    const name = admin.username ? "@" + admin.username : (admin.first_name || "Без имени");
+    const status = admin.status === "pending" ? "ОЖИДАЕТ ОДОБРЕНИЯ" : "АДМИНИСТРАТОР";
+    lines.push(name + " · " + status + " · ID " + admin.telegram_user_id);
+    if (admin.status === "pending") {
+      buttons.push([
+        { text: "Одобрить " + name.slice(0, 18), callback_data: "admin:approve:" + admin.telegram_user_id },
+        { text: "Отклонить", callback_data: "admin:reject:" + admin.telegram_user_id }
+      ]);
+    } else {
+      buttons.push([{ text: "Удалить " + name.slice(0, 24), callback_data: "admin:remove:" + admin.telegram_user_id }]);
+    }
+  }
+  await sendMessage(env, chatId, lines.join("\n"), keyboard(buttons));
+}
+
+async function handleAdminCallback(env, callback) {
+  const parts = String(callback.data || "").split(":");
+  const action = parts[1], targetId = parts[2];
+  if (!["approve", "reject", "remove"].includes(action) || !/^\d{1,20}$/.test(targetId || "")) {
+    await answerCallback(env, callback.id, "Некорректная команда.");
+    return;
+  }
+  const target = await env.DB.prepare(
+    "SELECT telegram_user_id, username, first_name, status FROM photo_admins WHERE telegram_user_id = ?"
+  ).bind(targetId).first();
+  if (!target || (action === "approve" && target.status !== "pending") ||
+      (action === "remove" && target.status !== "active")) {
+    await answerCallback(env, callback.id, "Запрос уже обработан или пользователь не найден.");
+    return;
+  }
+  const nextStatus = action === "approve" ? "active" : "rejected";
+  await env.DB.prepare("UPDATE photo_admins SET status = ?, updated_at = ? WHERE telegram_user_id = ?")
+    .bind(nextStatus, new Date().toISOString(), targetId).run();
+  const resultText = action === "approve" ? "Пользователь добавлен в администраторы." :
+    action === "remove" ? "Доступ администратора отозван." : "Запрос отклонён.";
+  await answerCallback(env, callback.id, resultText);
+  try {
+    await sendMessage(env, targetId, action === "approve"
+      ? "Тебе выдан доступ администратора фотогалереи LELYA DANCE. Теперь можешь отправлять фотографии боту."
+      : action === "remove"
+        ? "Твой доступ администратора фотогалереи LELYA DANCE отозван."
+        : "Запрос на доступ к фотогалерее LELYA DANCE отклонён.");
+  } catch (error) { console.error("Could not notify gallery user", safeError(error)); }
+  const name = target.username ? "@" + target.username : (target.first_name || targetId);
+  await sendMessage(env, callback.message.chat.id, resultText + "\nПользователь: " + name);
+  await handleAdmins(env, callback.message.chat.id);
+}
+
 
 const safeError = error => String(error && error.message ? error.message : error).slice(0, 300);
 
@@ -123,7 +217,7 @@ async function handleText(env, message) {
 
   if (text === "/start" || text === "/help") {
     await sendMessage(env, chatId,
-      "Менеджер фотографий LELYA DANCE\n\nОтправь фотографию — я помогу добавить её на сайт.\n\n/photos — опубликованные фото и удаление\n/cancel — отменить текущую подготовку\n\nПубликация выполняется только после твоего подтверждения."
+      "Менеджер фотографий LELYA DANCE\n\nОтправь фотографию — я помогу добавить её на сайт.\n\n/photos — опубликованные фото и удаление\n/cancel — отменить текущую подготовку\n/admins — управление администраторами (только владелец)\n\nПубликация выполняется только после твоего подтверждения."
     );
     return;
   }
@@ -231,36 +325,59 @@ async function handleWebhook(request, env) {
   const update = await request.json();
   try {
     if (update.callback_query) {
-      if (update.callback_query.message && update.callback_query.message.chat.type !== "private") {
-        await answerCallback(env, update.callback_query.id, "Используй бота в личных сообщениях.");
+      const callback = update.callback_query;
+      if (callback.message && callback.message.chat.type !== "private") {
+        await answerCallback(env, callback.id, "Используй бота в личных сообщениях.");
         return json({ ok: true });
       }
-      if (!isAdmin(env, update.callback_query.from.id)) {
-        await answerCallback(env, update.callback_query.id, "Нет доступа.");
-        return json({ ok: true });
+      if (String(callback.data || "").startsWith("admin:")) {
+        if (!isOwner(env, callback.from.id)) {
+          await answerCallback(env, callback.id, "Управлять администраторами может только владелец.");
+          return json({ ok: true });
+        }
+        await handleAdminCallback(env, callback);
+      } else {
+        if (!await isAdmin(env, callback.from.id)) {
+          await answerCallback(env, callback.id, "Нет доступа.");
+          return json({ ok: true });
+        }
+        await handleCallback(env, callback);
       }
-      await handleCallback(env, update.callback_query);
     } else if (update.message) {
-      if (update.message.chat && update.message.chat.type !== "private") return json({ ok: true });
-      if (!isAdmin(env, update.message.from && update.message.from.id)) return json({ ok: true });
-      if (update.message.photo) {
-        await handlePhoto(env, update.message);
-      } else if (update.message.text) {
-        const text = update.message.text.trim();
-        if (text === "/skip") {
-          const userId = String(update.message.from.id);
-          const session = await env.DB.prepare("SELECT draft_photo_id FROM admin_sessions WHERE telegram_user_id = ?").bind(userId).first();
+      const message = update.message;
+      if (message.chat && message.chat.type !== "private") return json({ ok: true });
+      const userId = message.from && message.from.id;
+      const messageText = String(message.text || "").trim();
+      const command = messageText.split(/\s+/)[0].split("@")[0];
+
+      if (!await isAdmin(env, userId)) {
+        if (command === "/start") await handleAccessRequest(env, message);
+        else await sendMessage(env, message.chat.id, "У тебя пока нет доступа. Чтобы запросить его у владельца студии, отправь /start.");
+        return json({ ok: true });
+      }
+
+      if (command === "/admins") {
+        if (!isOwner(env, userId)) await sendMessage(env, message.chat.id, "Управлять списком администраторов может только владелец студии.");
+        else await handleAdmins(env, message.chat.id);
+        return json({ ok: true });
+      }
+
+      if (message.photo) {
+        await handlePhoto(env, message);
+      } else if (message.text) {
+        if (command === "/skip") {
+          const session = await env.DB.prepare("SELECT draft_photo_id FROM admin_sessions WHERE telegram_user_id = ?").bind(String(userId)).first();
           if (!session) {
-            await sendMessage(env, update.message.chat.id, "Нет фотографии, ожидающей подпись.");
+            await sendMessage(env, message.chat.id, "Нет фотографии, ожидающей подпись.");
           } else {
             await env.DB.prepare("UPDATE photos SET caption = '' WHERE id = ? AND status = 'draft'").bind(session.draft_photo_id).run();
-            await sendMessage(env, update.message.chat.id,
+            await sendMessage(env, message.chat.id,
               "Публикуем без подписи? Проверь, что действующее соглашение родителей разрешает размещение этой фотографии на публичном сайте студии.",
               confirmKeyboard(session.draft_photo_id)
             );
           }
         } else {
-          await handleText(env, update.message);
+          await handleText(env, message);
         }
       }
     }
