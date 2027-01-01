@@ -154,7 +154,7 @@ const alternatePaths = {
   ru: `/ru/${kind}/`
 };
 ---
-<SiteLayout lang={lang} pageTitle={`${t.title} | LELYA DANCE`} pageDescription={t.description} canonicalPath={canonicalPath}>
+<SiteLayout lang={lang} pageTitle={`${t.title} | LELYA DANCE`} pageDescription={t.description} canonicalPath={canonicalPath} alternatePaths={alternatePaths}>
   <main class="legal-page">
     <div class="legal-inner">
       <a class="legal-home" href={lang === 'uk' ? '/' : `/${lang}/`}>← {lang === 'de' ? 'Zurück zur Startseite' : lang === 'ru' ? 'На главную' : 'На головну'}</a>
