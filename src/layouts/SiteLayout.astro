@@ -15,9 +15,9 @@ const assetVersion = import.meta.env.PUBLIC_ASSET_VERSION ?? 'dev';
     <meta name="theme-color" content="#35105f" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="uk" href={new URL('/', Astro.site)} />
-    <link rel="alternate" hreflang="de" href={new URL('/de/', Astro.site)} />
-    <link rel="alternate" hreflang="ru" href={new URL('/ru/', Astro.site)} />
+    <link rel="alternate" hreflang="uk" href={new URL(alternates.uk, Astro.site)} />
+    <link rel="alternate" hreflang="de" href={new URL(alternates.de, Astro.site)} />
+    <link rel="alternate" hreflang="ru" href={new URL(alternates.ru, Astro.site)} />
     <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
     <link rel="icon" href="/img/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
