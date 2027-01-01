@@ -30,8 +30,8 @@ const assetVersion = import.meta.env.PUBLIC_ASSET_VERSION ?? 'dev';
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LELYA DANCE" />
-    <meta property="og:title" content={meta.title} />
-    <meta property="og:description" content={meta.description} />
+    <meta property="og:title" content={pageTitle ?? meta.title} />
+    <meta property="og:description" content={pageDescription ?? meta.description} />
     <meta property="og:url" content={canonical} />
     <title>{pageTitle ?? meta.title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
