@@ -23,15 +23,11 @@ const organizationSchema = {
   telephone: '+49 176 22584386',
   parentOrganization: { '@type': 'Organization', name: 'Kultur-Bildungszentrum Fantasy e.V.' },
   areaServed: { '@type': 'City', name: 'Wuppertal' },
-  location: {
-    '@type': 'Place',
-    name: 'LELYA DANCE – Tanzunterricht',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: 'Friedrich-Engels-Allee 162a',
-      addressLocality: 'Wuppertal',
-      addressCountry: 'DE'
-    }
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Friedrich-Engels-Allee 162a',
+    addressLocality: 'Wuppertal',
+    addressCountry: 'DE'
   },
   sameAs: [
     'https://www.instagram.com/lelyadance.studio',
