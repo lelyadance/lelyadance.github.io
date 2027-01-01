@@ -1,9 +1,16 @@
 ---
 import { siteMeta, type SiteLanguage } from '../i18n/site-meta';
-interface Props { lang: SiteLanguage }
-const { lang } = Astro.props;
+interface Props {
+  lang: SiteLanguage;
+  pageTitle?: string;
+  pageDescription?: string;
+  canonicalPath?: string;
+  alternatePaths?: { uk: string; de: string; ru: string };
+}
+const { lang, pageTitle, pageDescription, canonicalPath, alternatePaths } = Astro.props;
 const meta = siteMeta[lang];
-const canonical = new URL(meta.path, Astro.site);
+const canonical = new URL(canonicalPath ?? meta.path, Astro.site);
+const alternates = alternatePaths ?? { uk: '/', de: '/de/', ru: '/ru/' };
 const assetVersion = import.meta.env.PUBLIC_ASSET_VERSION ?? 'dev';
 ---
 <!doctype html>
@@ -11,22 +18,22 @@ const assetVersion = import.meta.env.PUBLIC_ASSET_VERSION ?? 'dev';
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content={meta.description} />
+    <meta name="description" content={pageDescription ?? meta.description} />
     <meta name="theme-color" content="#35105f" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="uk" href={new URL('/', Astro.site)} />
-    <link rel="alternate" hreflang="de" href={new URL('/de/', Astro.site)} />
-    <link rel="alternate" hreflang="ru" href={new URL('/ru/', Astro.site)} />
-    <link rel="alternate" hreflang="x-default" href={new URL('/', Astro.site)} />
+    <link rel="alternate" hreflang="uk" href={new URL(alternates.uk, Astro.site)} />
+    <link rel="alternate" hreflang="de" href={new URL(alternates.de, Astro.site)} />
+    <link rel="alternate" hreflang="ru" href={new URL(alternates.ru, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.uk, Astro.site)} />
     <link rel="icon" href="/img/favicon.ico" sizes="any" />
     <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LELYA DANCE" />
-    <meta property="og:title" content={meta.title} />
-    <meta property="og:description" content={meta.description} />
+    <meta property="og:title" content={pageTitle ?? meta.title} />
+    <meta property="og:description" content={pageDescription ?? meta.description} />
     <meta property="og:url" content={canonical} />
-    <title>{meta.title}</title>
+    <title>{pageTitle ?? meta.title}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
