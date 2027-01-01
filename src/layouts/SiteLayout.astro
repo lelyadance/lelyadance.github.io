@@ -14,12 +14,14 @@ const alternates = alternatePaths ?? { uk: '/', de: '/de/', ru: '/ru/' };
 const assetVersion = import.meta.env.PUBLIC_ASSET_VERSION ?? 'dev';
 const organizationSchema = {
   '@context': 'https://schema.org',
-  '@type': 'Organization',
+  '@type': 'LocalBusiness',
   name: 'LELYA DANCE',
   url: 'https://lelyadance.github.io/',
   logo: 'https://lelyadance.github.io/images/ballerina.png',
   image: 'https://lelyadance.github.io/images/photo1.jpg',
   description: meta.description,
+  telephone: '+49 176 22584386',
+  parentOrganization: { '@type': 'Organization', name: 'Kultur-Bildungszentrum Fantasy e.V.' },
   areaServed: { '@type': 'City', name: 'Wuppertal' },
   location: {
     '@type': 'Place',
