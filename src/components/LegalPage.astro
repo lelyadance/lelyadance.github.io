@@ -14,7 +14,7 @@ const copy = {
       heading: 'Angaben gemäß § 5 DDG',
       intro: 'LELYA DANCE ist ein Tanzangebot des Kultur-Bildungszentrums Fantasy e.V. und keine eigenständige juristische Person.',
       org: 'Kultur-Bildungszentrum Fantasy e.V.',
-      represented: 'Vertreten durch',
+      represented: 'Vorstand / Vertretung',
       address: 'Anschrift',
       activity: 'Ort der Tanzkurse',
       contact: 'Kontakt',
@@ -41,16 +41,16 @@ const copy = {
       formProvider: 'Technischer Dienstleister für das Formular ist Formspree, Inc. Nach Angaben von Formspree wird der Dienst auf Amazon-Web-Services-Infrastruktur in den USA betrieben. Formspree gibt an, für internationale Übermittlungen Standardvertragsklauseln (SCC) als Übermittlungsinstrument einzusetzen. Dabei kann es zu einer Übermittlung personenbezogener Daten in ein Drittland kommen. Weitere Informationen finden Sie in den Datenschutzhinweisen und Sicherheitsinformationen von Formspree. Der Anbieter sollte vor dem produktiven Einsatz einen Vertrag zur Auftragsverarbeitung mit Formspree abschließen und die Übermittlungsgrundlage prüfen.',
       formLinks: 'Formspree: Datenschutzhinweise und Sicherheitsinformationen',
       gallery: '4. Fotogalerie und Telegram',
-      galleryText: 'Auf der Website werden Fotos aus dem Tanzunterricht und von Veranstaltungen angezeigt. Die Fotos werden über einen technischen Dienst (Cloudflare Worker) ausgeliefert. Die Bilddateien werden im Rahmen des bestehenden Veröffentlichungsablaufs über Telegram bereitgestellt; zu den Bildern werden technische Kennungen und Angaben wie Kategorie und Bildunterschrift gespeichert. Fotos von Kindern werden nur veröffentlicht, wenn die erforderliche Einwilligung der Sorgeberechtigten vorliegt. Wenn Sie eine Einwilligung widerrufen oder die Entfernung eines Fotos wünschen, wenden Sie sich bitte an die oben genannte Kontaktadresse. Im Zusammenhang mit der Übermittlung und Nutzung von Telegram können Daten durch Telegram nach dessen eigenen Datenschutzbestimmungen verarbeitet werden.',
+      galleryText: 'Auf der Website werden Fotos aus dem Tanzunterricht und von Veranstaltungen angezeigt. Die Fotos werden über einen technischen Dienst (Cloudflare Worker) ausgeliefert. Die Bilddateien werden im bestehenden Veröffentlichungsablauf über Telegram gespeichert und durch einen Cloudflare Worker ausgeliefert. In einer Cloudflare-D1-Datenbank werden dazu technische Telegram-Dateikennungen sowie Kategorie, Bildunterschrift und Veröffentlichungsstatus gespeichert. Fotos von Kindern werden nur veröffentlicht, wenn die erforderliche Einwilligung der Sorgeberechtigten vorliegt. Wenn Sie eine Einwilligung widerrufen oder die Entfernung eines Fotos wünschen, wenden Sie sich bitte an die oben genannte Kontaktadresse. Im Zusammenhang mit der Übermittlung und Nutzung von Telegram können Daten durch Telegram nach dessen eigenen Datenschutzbestimmungen verarbeitet werden.',
       maps: '5. Google Maps',
-      mapsText: 'Auf dieser Website ist eine Karte von Google Maps eingebettet. Beim Laden der Karte wird eine Verbindung zu Google hergestellt. Dabei können insbesondere Ihre IP-Adresse sowie technische Browser- und Nutzungsdaten an Google übermittelt werden. Die Karte wird von Google Ireland Limited bzw. Google LLC bereitgestellt; eine Verarbeitung außerhalb des Europäischen Wirtschaftsraums kann nicht ausgeschlossen werden. Die Einbindung erfolgt zur anschaulichen Darstellung des Kursortes. Rechtsgrundlage ist Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO, soweit diese über eine vorgeschaltete Einwilligung abgefragt wird; andernfalls sollte die Karte bis zu Ihrer aktiven Freigabe blockiert werden.',
+      mapsText: 'Auf dieser Website ist eine Karte von Google Maps eingebettet. Beim Laden der Karte wird eine Verbindung zu Google hergestellt. Dabei können insbesondere Ihre IP-Adresse sowie technische Browser- und Nutzungsdaten an Google übermittelt werden. Die Karte wird derzeit beim Aufruf der Seite automatisch geladen. Dabei können Daten an Google Ireland Limited bzw. Google LLC übermittelt und auch außerhalb des Europäischen Wirtschaftsraums verarbeitet werden. Die Einbindung dient der Darstellung des Kursortes. Ob hierfür eine vorherige Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO und § 25 TDDDG erforderlich ist, muss für die konkrete Einbindung rechtlich geprüft werden.',
       fonts: '6. Externe Schriftarten und Bibliotheken',
-      fontsText: 'Diese Website lädt Schriftarten von Google Fonts sowie die Symbolbibliothek Font Awesome über das CDN cdnjs.cloudflare.com. Beim Laden dieser Ressourcen wird eine Verbindung zu den jeweiligen Servern hergestellt; dabei können insbesondere IP-Adresse und Browserinformationen übertragen werden. Die Einbindung dient einer einheitlichen Darstellung der Website. Soweit hierfür eine Einwilligung erforderlich ist, erfolgt das Laden erst nach Ihrer Einwilligung. Alternativ können die Ressourcen lokal auf dem eigenen Webspace bereitgestellt werden.',
+      fontsText: 'Diese Website lädt Schriftarten von Google Fonts sowie die Symbolbibliothek Font Awesome über das CDN cdnjs.cloudflare.com automatisch beim Seitenaufruf. Dabei wird eine Verbindung zu den jeweiligen Servern hergestellt; insbesondere IP-Adresse und Browserinformationen können übertragen werden. Die Einbindung dient einer einheitlichen Darstellung der Website. Ob für diese externen Abrufe eine vorherige Einwilligung erforderlich ist, muss rechtlich geprüft werden. Eine datensparsamere Alternative wäre die lokale Bereitstellung der Ressourcen.',
       rights: '7. Ihre Rechte',
       rightsText: 'Sie haben im Rahmen der gesetzlichen Voraussetzungen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch gegen eine Verarbeitung nach Art. 6 Abs. 1 lit. e oder f DSGVO (Art. 21). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.',
       retention: '8. Speicherdauer',
       retentionText: 'Personenbezogene Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen. Anfragen werden nach abschließender Bearbeitung gelöscht, sofern keine gesetzlichen Pflichten oder berechtigten Gründe für eine weitere Aufbewahrung entgegenstehen. Für die konkrete Speicherdauer bei Formspree gelten zusätzlich die Bedingungen und Einstellungen des dort genutzten Kontos.',
-      status: 'Stand: Januar 2027. Diese Erklärung muss vor Veröffentlichung mit den tatsächlich eingesetzten Diensten, Verträgen und Einstellungen abgeglichen werden.'
+      status: 'Stand: 01.01.2027.'
     }
   },
   ru: {
@@ -60,7 +60,7 @@ const copy = {
       heading: 'Сведения об организации',
       intro: 'LELYA DANCE — танцевальное направление Kultur-Bildungszentrum Fantasy e.V., а не самостоятельное юридическое лицо.',
       org: 'Kultur-Bildungszentrum Fantasy e.V.',
-      represented: 'Представитель',
+      represented: 'Правление / представительство',
       address: 'Юридический адрес',
       activity: 'Место проведения занятий',
       contact: 'Контакты',
@@ -87,16 +87,16 @@ const copy = {
       formProvider: 'Технический сервис формы — Formspree, Inc. По информации Formspree, сервис работает на инфраструктуре Amazon Web Services в США. Formspree указывает, что использует стандартные договорные положения (SCC) для международной передачи данных. Поэтому передача персональных данных в третью страну возможна. Подробнее — в документах Formspree о конфиденциальности и безопасности. До использования сервиса оператору сайта следует заключить с Formspree договор обработки данных (Auftragsverarbeitung) и проверить правовое основание передачи.',
       formLinks: 'Formspree: политика конфиденциальности и сведения о безопасности',
       gallery: '4. Фотогалерея и Telegram',
-      galleryText: 'На сайте публикуются фотографии с занятий и мероприятий. Фотографии выдаются через технический сервис Cloudflare Worker. В действующем процессе публикации файлы передаются через Telegram; вместе с ними хранятся технические идентификаторы, категория и подпись к фотографии. Фотографии детей публикуются только при наличии необходимого согласия законных представителей. Для отзыва согласия или удаления фотографии обратитесь по контактам выше. При использовании Telegram данные также могут обрабатываться Telegram в соответствии с его собственной политикой конфиденциальности.',
+      galleryText: 'На сайте публикуются фотографии с занятий и мероприятий. Фотографии выдаются через технический сервис Cloudflare Worker. В действующем процессе публикации файлы хранятся через Telegram и выдаются через Cloudflare Worker. В базе Cloudflare D1 хранятся технические идентификаторы Telegram-файлов, категория, подпись и статус публикации. Фотографии детей публикуются только при наличии необходимого согласия законных представителей. Для отзыва согласия или удаления фотографии обратитесь по контактам выше. При использовании Telegram данные также могут обрабатываться Telegram в соответствии с его собственной политикой конфиденциальности.',
       maps: '5. Google Maps',
       mapsText: 'На сайте встроена карта Google Maps. При её загрузке устанавливается соединение с Google. В частности, Google может получить IP-адрес и технические сведения о браузере и использовании карты. Сервис предоставляется Google Ireland Limited и/или Google LLC; обработка за пределами Европейской экономической зоны не исключена. Карта нужна для отображения места занятий. Если для её загрузки требуется согласие, карту следует загружать только после предварительного согласия пользователя.',
       fonts: '6. Внешние шрифты и библиотеки',
-      fontsText: 'Сайт загружает шрифты Google Fonts и библиотеку значков Font Awesome через CDN cdnjs.cloudflare.com. При загрузке этих ресурсов браузер соединяется с соответствующими серверами; могут передаваться IP-адрес и сведения о браузере. Ресурсы используются для оформления сайта. Если для такой загрузки требуется согласие, она должна происходить только после его получения. Альтернатива — хранить файлы шрифтов и библиотек непосредственно на сервере сайта.',
+      fontsText: 'Сайт автоматически загружает шрифты Google Fonts и библиотеку значков Font Awesome через CDN cdnjs.cloudflare.com при открытии страницы. Браузер соединяется с соответствующими серверами; могут передаваться IP-адрес и сведения о браузере. Ресурсы используются для оформления сайта. Необходимость предварительного согласия для таких запросов следует проверить юридически. Более приватный вариант — хранить файлы шрифтов и библиотек непосредственно на сервере сайта.',
       rights: '7. Ваши права',
       rightsText: 'В рамках закона вы вправе запросить доступ к данным (Art. 15 DSGVO), исправление (Art. 16), удаление (Art. 17), ограничение обработки (Art. 18), переносимость данных (Art. 20), а также возразить против обработки на основаниях Art. 6 Abs. 1 lit. e или f DSGVO (Art. 21). Согласие можно отозвать в любое время на будущее. Также вы вправе подать жалобу в надзорный орган по защите данных.',
       retention: '8. Срок хранения',
       retentionText: 'Персональные данные хранятся только столько, сколько необходимо для соответствующей цели или сколько требуют законные обязанности по хранению. Обращения удаляются после завершения обработки, если отсутствуют законные основания для дальнейшего хранения. Для данных в Formspree дополнительно действуют сроки и настройки соответствующей учётной записи.',
-      status: 'Редакция: январь 2027 года. Перед публикацией текст необходимо сверить с фактическими сервисами, договорами и настройками.'
+      status: 'Редакция: 01.01.2027.'
     }
   },
   uk: {
@@ -106,7 +106,7 @@ const copy = {
       heading: 'Відомості про організацію',
       intro: 'LELYA DANCE — танцювальний напрям Kultur-Bildungszentrum Fantasy e.V., а не окрема юридична особа.',
       org: 'Kultur-Bildungszentrum Fantasy e.V.',
-      represented: 'Представник',
+      represented: 'Правління / представництво',
       address: 'Юридична адреса',
       activity: 'Місце проведення занять',
       contact: 'Контакти',
@@ -133,16 +133,16 @@ const copy = {
       formProvider: 'Технічний сервіс форми — Formspree, Inc. За інформацією Formspree, сервіс працює на інфраструктурі Amazon Web Services у США. Formspree зазначає, що використовує стандартні договірні положення (SCC) для міжнародної передачі даних. Тому передача персональних даних до третьої країни можлива. Докладніше — у документах Formspree про конфіденційність і безпеку. До використання сервісу оператору сайту слід укласти з Formspree договір про обробку даних (Auftragsverarbeitung) і перевірити правову підставу передачі.',
       formLinks: 'Formspree: політика конфіденційності та інформація про безпеку',
       gallery: '4. Фотогалерея та Telegram',
-      galleryText: 'На сайті публікуються фотографії із занять і заходів. Фотографії надаються через технічний сервіс Cloudflare Worker. У чинному процесі публікації файли передаються через Telegram; разом із ними зберігаються технічні ідентифікатори, категорія та підпис до фотографії. Фотографії дітей публікуються лише за наявності необхідної згоди законних представників. Щоб відкликати згоду або попросити видалити фото, зверніться за контактами вище. Під час використання Telegram дані також можуть оброблятися Telegram відповідно до його політики конфіденційності.',
+      galleryText: 'На сайті публікуються фотографії із занять і заходів. Фотографії надаються через технічний сервіс Cloudflare Worker. У чинному процесі публікації файли зберігаються через Telegram і надаються через Cloudflare Worker. У базі Cloudflare D1 зберігаються технічні ідентифікатори файлів Telegram, категорія, підпис і статус публікації. Фотографії дітей публікуються лише за наявності необхідної згоди законних представників. Щоб відкликати згоду або попросити видалити фото, зверніться за контактами вище. Під час використання Telegram дані також можуть оброблятися Telegram відповідно до його політики конфіденційності.',
       maps: '5. Google Maps',
-      mapsText: 'На сайті вбудована карта Google Maps. Під час її завантаження встановлюється з’єднання з Google. Зокрема, Google може отримати IP-адресу та технічні відомості про браузер і використання карти. Сервіс надається Google Ireland Limited та/або Google LLC; обробка за межами Європейської економічної зони не виключена. Карта потрібна для відображення місця занять. Якщо для її завантаження потрібна згода, карту слід завантажувати лише після попередньої згоди користувача.',
+      mapsText: 'На сайті вбудована карта Google Maps, яка зараз завантажується автоматично під час відкриття сторінки. Google може отримати IP-адресу та технічні відомості про браузер і використання карти. Сервіс надається Google Ireland Limited та/або Google LLC; обробка за межами Європейської економічної зони не виключена. Карта потрібна для відображення місця занять. Необхідність попередньої згоди за Art. 6 Abs. 1 lit. a DSGVO та § 25 TDDDG для цієї інтеграції потрібно перевірити юридично.',
       fonts: '6. Зовнішні шрифти та бібліотеки',
-      fontsText: 'Сайт завантажує шрифти Google Fonts і бібліотеку значків Font Awesome через CDN cdnjs.cloudflare.com. Під час завантаження цих ресурсів браузер з’єднується з відповідними серверами; можуть передаватися IP-адреса та відомості про браузер. Ресурси використовуються для оформлення сайту. Якщо для такого завантаження потрібна згода, воно має відбуватися лише після її отримання. Альтернатива — зберігати файли шрифтів і бібліотек безпосередньо на сервері сайту.',
+      fontsText: 'Сайт автоматично завантажує шрифти Google Fonts і бібліотеку значків Font Awesome через CDN cdnjs.cloudflare.com під час відкриття сторінки. Браузер з’єднується з відповідними серверами; можуть передаватися IP-адреса та відомості про браузер. Ресурси використовуються для оформлення сайту. Необхідність попередньої згоди для таких запитів потрібно перевірити юридично. Приватніша альтернатива — зберігати файли шрифтів і бібліотек безпосередньо на сервері сайту.',
       rights: '7. Ваші права',
       rightsText: 'У межах закону ви маєте право на доступ до даних (Art. 15 DSGVO), виправлення (Art. 16), видалення (Art. 17), обмеження обробки (Art. 18), перенесення даних (Art. 20), а також заперечення проти обробки на підставах Art. 6 Abs. 1 lit. e або f DSGVO (Art. 21). Згоду можна відкликати в будь-який час на майбутнє. Також ви маєте право подати скаргу до наглядового органу із захисту даних.',
       retention: '8. Строк зберігання',
       retentionText: 'Персональні дані зберігаються лише стільки, скільки потрібно для відповідної мети або вимагають законні обов’язки щодо зберігання. Звернення видаляються після завершення обробки, якщо немає законних підстав зберігати їх довше. Для даних у Formspree додатково діють строки та налаштування відповідного облікового запису.',
-      status: 'Редакція: січень 2027 року. Перед публікацією текст потрібно звірити з фактичними сервісами, договорами та налаштуваннями.'
+      status: 'Редакція: 01.01.2027.'
     }
   }
 };
@@ -166,7 +166,7 @@ const alternatePaths = {
           <p>{t.intro}</p>
           <section class="legal-card">
             <h2>{t.org}</h2>
-            <p><strong>{t.represented}:</strong> Liubov Mogylova</p>
+            <p><strong>{t.represented}:</strong><br />Liora Ayzen, Liubov Mogylova und Aleksandra Rakhmankova<br />Jeweils zwei Vorstandsmitglieder vertreten den Verein gemeinsam.</p>
             <p><strong>{t.address}:</strong><br />Siegesstraße 168<br />42287 Wuppertal<br />Deutschland</p>
             <p><strong>{t.activity}:</strong><br />Friedrich-Engels-Allee 162a<br />42287 Wuppertal</p>
             <p><strong>{t.contact}:</strong><br /><a href="mailto:fantasy.zentrum@gmail.com">fantasy.zentrum@gmail.com</a><br /><a href="tel:+4917622584386">+49 176 22584386</a></p>
