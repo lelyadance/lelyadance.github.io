@@ -89,7 +89,7 @@ const copy = {
       gallery: '4. Фотогалерея и Telegram',
       galleryText: 'На сайте публикуются фотографии с занятий и мероприятий. Фотографии выдаются через технический сервис Cloudflare Worker. В действующем процессе публикации файлы хранятся через Telegram и выдаются через Cloudflare Worker. В базе Cloudflare D1 хранятся технические идентификаторы Telegram-файлов, категория, подпись и статус публикации. Фотографии детей публикуются только при наличии необходимого согласия законных представителей. Для отзыва согласия или удаления фотографии обратитесь по контактам выше. При использовании Telegram данные также могут обрабатываться Telegram в соответствии с его собственной политикой конфиденциальности.',
       maps: '5. Google Maps',
-      mapsText: 'На сайте встроена карта Google Maps. При её загрузке устанавливается соединение с Google. В частности, Google может получить IP-адрес и технические сведения о браузере и использовании карты. Сервис предоставляется Google Ireland Limited и/или Google LLC; обработка за пределами Европейской экономической зоны не исключена. Карта нужна для отображения места занятий. Если для её загрузки требуется согласие, карту следует загружать только после предварительного согласия пользователя.',
+      mapsText: 'На сайте встроена карта Google Maps, которая сейчас загружается автоматически при открытии страницы. Google может получить IP-адрес и технические сведения о браузере и использовании карты. Сервис предоставляется Google Ireland Limited и/или Google LLC; обработка за пределами Европейской экономической зоны не исключена. Карта нужна для отображения места занятий. Необходимость предварительного согласия по Art. 6 Abs. 1 lit. a DSGVO и § 25 TDDDG для этой интеграции следует проверить юридически.',
       fonts: '6. Внешние шрифты и библиотеки',
       fontsText: 'Сайт автоматически загружает шрифты Google Fonts и библиотеку значков Font Awesome через CDN cdnjs.cloudflare.com при открытии страницы. Браузер соединяется с соответствующими серверами; могут передаваться IP-адрес и сведения о браузере. Ресурсы используются для оформления сайта. Необходимость предварительного согласия для таких запросов следует проверить юридически. Более приватный вариант — хранить файлы шрифтов и библиотек непосредственно на сервере сайта.',
       rights: '7. Ваши права',
@@ -166,7 +166,7 @@ const alternatePaths = {
           <p>{t.intro}</p>
           <section class="legal-card">
             <h2>{t.org}</h2>
-            <p><strong>{t.represented}:</strong><br />Liora Ayzen, Liubov Mogylova und Aleksandra Rakhmankova<br />Jeweils zwei Vorstandsmitglieder vertreten den Verein gemeinsam.</p>
+            <p><strong>{t.represented}:</strong><br />{lang === 'de' ? 'Liora Ayzen, Liubov Mogylova und Aleksandra Rakhmankova' : lang === 'ru' ? 'Liora Ayzen, Liubov Mogylova и Aleksandra Rakhmankova' : 'Liora Ayzen, Liubov Mogylova та Aleksandra Rakhmankova'}<br />{lang === 'de' ? 'Jeweils zwei Vorstandsmitglieder vertreten den Verein gemeinsam.' : lang === 'ru' ? 'От имени Verein совместно выступают два члена правления.' : 'Від імені Verein спільно діють двоє членів правління.'}</p>
             <p><strong>{t.address}:</strong><br />Siegesstraße 168<br />42287 Wuppertal<br />Deutschland</p>
             <p><strong>{t.activity}:</strong><br />Friedrich-Engels-Allee 162a<br />42287 Wuppertal</p>
             <p><strong>{t.contact}:</strong><br /><a href="mailto:fantasy.zentrum@gmail.com">fantasy.zentrum@gmail.com</a><br /><a href="tel:+4917622584386">+49 176 22584386</a></p>
