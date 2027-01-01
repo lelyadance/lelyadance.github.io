@@ -1,0 +1,212 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+interface Props {
+  lang: 'de' | 'ru' | 'uk';
+  kind: 'impressum' | 'datenschutz';
+}
+const { lang, kind } = Astro.props;
+const copy = {
+  de: {
+    impressum: {
+      title: 'Impressum',
+      description: 'Impressum und Anbieterkennzeichnung von LELYA DANCE.',
+      heading: 'Angaben gemäß § 5 DDG',
+      intro: 'LELYA DANCE ist ein Tanzangebot des Kultur-Bildungszentrums Fantasy e.V. und keine eigenständige juristische Person.',
+      org: 'Kultur-Bildungszentrum Fantasy e.V.',
+      represented: 'Vertreten durch',
+      address: 'Anschrift',
+      activity: 'Ort der Tanzkurse',
+      contact: 'Kontakt',
+      register: 'Vereinsregister',
+      court: 'Registergericht',
+      liability: 'Haftung für Inhalte',
+      liabilityText: 'Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt.',
+      links: 'Haftung für Links',
+      linksText: 'Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte übernehmen wir keine Gewähr. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.',
+      copyright: 'Urheberrecht',
+      copyrightText: 'Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Vervielfältigung, Bearbeitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der vorherigen schriftlichen Zustimmung des jeweiligen Rechteinhabers.'
+    },
+    datenschutz: {
+      title: 'Datenschutzerklärung',
+      description: 'Informationen zur Verarbeitung personenbezogener Daten auf der Website von LELYA DANCE.',
+      intro: 'Mit den folgenden Hinweisen informieren wir Sie darüber, welche personenbezogenen Daten beim Besuch dieser Website und bei einer Kontaktaufnahme verarbeitet werden.',
+      controller: '1. Verantwortlicher',
+      controllerText: 'Verantwortlich für die Datenverarbeitung im Zusammenhang mit diesem Internetauftritt und dem Tanzangebot LELYA DANCE ist:',
+      contact: 'Kontakt zum Datenschutz',
+      hosting: '2. Hosting und Server-Logfiles',
+      hostingText: 'Diese Website wird über GitHub Pages bereitgestellt. Beim Aufruf der Website verarbeitet der Hosting-Anbieter technisch erforderliche Verbindungsdaten, insbesondere IP-Adresse, Datum und Uhrzeit des Abrufs, angeforderte Seite bzw. Datei, übertragene Datenmenge sowie Angaben zu Browser und Betriebssystem. Die Verarbeitung erfolgt, um die Website auszuliefern, die Sicherheit und Stabilität zu gewährleisten und Fehler zu analysieren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt im sicheren und zuverlässigen Betrieb der Website.',
+      form: '3. Kontakt- und Anmeldeformular (Formspree)',
+      formText: 'Wenn Sie das Formular für eine Probestunde oder eine Anfrage nutzen, werden die von Ihnen eingegebenen Angaben verarbeitet. Dazu gehören insbesondere der Name des Kindes, dessen Alter, Tanzerfahrung, Ihre Telefonnummer, die angegebene Informationsquelle und die Sprache des Kindes. Bitte übermitteln Sie nur Angaben, die für die Anfrage erforderlich sind. Die Angaben werden zur Bearbeitung Ihrer Anfrage und zur Kontaktaufnahme verwendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, soweit die Anfrage auf die Anbahnung eines Vertrags oder einer Teilnahme gerichtet ist; andernfalls Art. 6 Abs. 1 lit. f DSGVO aufgrund unseres berechtigten Interesses an der Bearbeitung eingehender Anfragen.',
+      formProvider: 'Technischer Dienstleister für das Formular ist Formspree, Inc. Nach Angaben von Formspree wird der Dienst auf Amazon-Web-Services-Infrastruktur in den USA betrieben. Formspree gibt an, für internationale Übermittlungen Standardvertragsklauseln (SCC) als Übermittlungsinstrument einzusetzen. Dabei kann es zu einer Übermittlung personenbezogener Daten in ein Drittland kommen. Weitere Informationen finden Sie in den Datenschutzhinweisen und Sicherheitsinformationen von Formspree. Der Anbieter sollte vor dem produktiven Einsatz einen Vertrag zur Auftragsverarbeitung mit Formspree abschließen und die Übermittlungsgrundlage prüfen.',
+      formLinks: 'Formspree: Datenschutzhinweise und Sicherheitsinformationen',
+      gallery: '4. Fotogalerie und Telegram',
+      galleryText: 'Auf der Website werden Fotos aus dem Tanzunterricht und von Veranstaltungen angezeigt. Die Fotos werden über einen technischen Dienst (Cloudflare Worker) ausgeliefert. Die Bilddateien werden im Rahmen des bestehenden Veröffentlichungsablaufs über Telegram bereitgestellt; zu den Bildern werden technische Kennungen und Angaben wie Kategorie und Bildunterschrift gespeichert. Fotos von Kindern werden nur veröffentlicht, wenn die erforderliche Einwilligung der Sorgeberechtigten vorliegt. Wenn Sie eine Einwilligung widerrufen oder die Entfernung eines Fotos wünschen, wenden Sie sich bitte an die oben genannte Kontaktadresse. Im Zusammenhang mit der Übermittlung und Nutzung von Telegram können Daten durch Telegram nach dessen eigenen Datenschutzbestimmungen verarbeitet werden.',
+      maps: '5. Google Maps',
+      mapsText: 'Auf dieser Website ist eine Karte von Google Maps eingebettet. Beim Laden der Karte wird eine Verbindung zu Google hergestellt. Dabei können insbesondere Ihre IP-Adresse sowie technische Browser- und Nutzungsdaten an Google übermittelt werden. Die Karte wird von Google Ireland Limited bzw. Google LLC bereitgestellt; eine Verarbeitung außerhalb des Europäischen Wirtschaftsraums kann nicht ausgeschlossen werden. Die Einbindung erfolgt zur anschaulichen Darstellung des Kursortes. Rechtsgrundlage ist Ihre Einwilligung gemäß Art. 6 Abs. 1 lit. a DSGVO, soweit diese über eine vorgeschaltete Einwilligung abgefragt wird; andernfalls sollte die Karte bis zu Ihrer aktiven Freigabe blockiert werden.',
+      fonts: '6. Externe Schriftarten und Bibliotheken',
+      fontsText: 'Diese Website lädt Schriftarten von Google Fonts sowie die Symbolbibliothek Font Awesome über das CDN cdnjs.cloudflare.com. Beim Laden dieser Ressourcen wird eine Verbindung zu den jeweiligen Servern hergestellt; dabei können insbesondere IP-Adresse und Browserinformationen übertragen werden. Die Einbindung dient einer einheitlichen Darstellung der Website. Soweit hierfür eine Einwilligung erforderlich ist, erfolgt das Laden erst nach Ihrer Einwilligung. Alternativ können die Ressourcen lokal auf dem eigenen Webspace bereitgestellt werden.',
+      rights: '7. Ihre Rechte',
+      rightsText: 'Sie haben im Rahmen der gesetzlichen Voraussetzungen das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) sowie Widerspruch gegen eine Verarbeitung nach Art. 6 Abs. 1 lit. e oder f DSGVO (Art. 21). Eine erteilte Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen. Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren.',
+      retention: '8. Speicherdauer',
+      retentionText: 'Personenbezogene Daten werden nur so lange gespeichert, wie es für den jeweiligen Zweck erforderlich ist oder gesetzliche Aufbewahrungspflichten bestehen. Anfragen werden nach abschließender Bearbeitung gelöscht, sofern keine gesetzlichen Pflichten oder berechtigten Gründe für eine weitere Aufbewahrung entgegenstehen. Für die konkrete Speicherdauer bei Formspree gelten zusätzlich die Bedingungen und Einstellungen des dort genutzten Kontos.',
+      status: 'Stand: Januar 2027. Diese Erklärung muss vor Veröffentlichung mit den tatsächlich eingesetzten Diensten, Verträgen und Einstellungen abgeglichen werden.'
+    }
+  },
+  ru: {
+    impressum: {
+      title: 'Выходные данные (Impressum)',
+      description: 'Юридическая информация о сайте LELYA DANCE.',
+      heading: 'Сведения об организации',
+      intro: 'LELYA DANCE — танцевальное направление Kultur-Bildungszentrum Fantasy e.V., а не самостоятельное юридическое лицо.',
+      org: 'Kultur-Bildungszentrum Fantasy e.V.',
+      represented: 'Представитель',
+      address: 'Юридический адрес',
+      activity: 'Место проведения занятий',
+      contact: 'Контакты',
+      register: 'Реестр объединений',
+      court: 'Регистрирующий суд',
+      liability: 'Ответственность за содержание',
+      liabilityText: 'Мы отвечаем за собственные материалы на сайте в соответствии с общими положениями законодательства. При этом мы не обязаны проверять передаваемую или хранящуюся стороннюю информацию либо искать признаки противоправной деятельности. Обязанности по удалению или блокировке информации, предусмотренные законом, сохраняются.',
+      links: 'Ответственность за внешние ссылки',
+      linksText: 'Сайт может содержать ссылки на сторонние ресурсы. Мы не контролируем их содержание и не несём за него ответственности. За содержание связанных страниц отвечает соответствующий оператор.',
+      copyright: 'Авторские права',
+      copyrightText: 'Материалы и произведения, созданные владельцем сайта, защищены немецким законодательством об авторском праве. Их копирование и использование за пределами предусмотренных законом случаев допускаются только с предварительного письменного согласия правообладателя.'
+    },
+    datenschutz: {
+      title: 'Политика конфиденциальности',
+      description: 'Информация об обработке персональных данных на сайте LELYA DANCE.',
+      intro: 'Ниже описано, какие персональные данные обрабатываются при посещении сайта и отправке заявки.',
+      controller: '1. Ответственный за обработку данных',
+      controllerText: 'Ответственным за обработку данных в связи с этим сайтом и танцевальным направлением LELYA DANCE является:',
+      contact: 'Контакт по вопросам защиты данных',
+      hosting: '2. Хостинг и технические журналы',
+      hostingText: 'Сайт размещён на GitHub Pages. При открытии страниц хостинг-провайдер технически обрабатывает данные соединения: IP-адрес, дату и время запроса, запрошенную страницу или файл, объём переданных данных, сведения о браузере и операционной системе. Это необходимо для доставки сайта, обеспечения безопасности и стабильности, а также анализа ошибок. Правовое основание — Art. 6 Abs. 1 lit. f DSGVO: законный интерес в безопасной и надёжной работе сайта.',
+      form: '3. Форма записи и обращений (Formspree)',
+      formText: 'При отправке заявки на пробное занятие или вопроса обрабатываются введённые вами данные. В частности: имя ребёнка, возраст, танцевальный опыт, ваш номер телефона, источник информации о студии и язык ребёнка. Указывайте только данные, необходимые для обработки обращения. Информация используется для ответа на заявку и связи с вами. Правовое основание — Art. 6 Abs. 1 lit. b DSGVO, если обращение связано с подготовкой участия или договора; в остальных случаях — Art. 6 Abs. 1 lit. f DSGVO, законный интерес в обработке входящих запросов.',
+      formProvider: 'Технический сервис формы — Formspree, Inc. По информации Formspree, сервис работает на инфраструктуре Amazon Web Services в США. Formspree указывает, что использует стандартные договорные положения (SCC) для международной передачи данных. Поэтому передача персональных данных в третью страну возможна. Подробнее — в документах Formspree о конфиденциальности и безопасности. До использования сервиса оператору сайта следует заключить с Formspree договор обработки данных (Auftragsverarbeitung) и проверить правовое основание передачи.',
+      formLinks: 'Formspree: политика конфиденциальности и сведения о безопасности',
+      gallery: '4. Фотогалерея и Telegram',
+      galleryText: 'На сайте публикуются фотографии с занятий и мероприятий. Фотографии выдаются через технический сервис Cloudflare Worker. В действующем процессе публикации файлы передаются через Telegram; вместе с ними хранятся технические идентификаторы, категория и подпись к фотографии. Фотографии детей публикуются только при наличии необходимого согласия законных представителей. Для отзыва согласия или удаления фотографии обратитесь по контактам выше. При использовании Telegram данные также могут обрабатываться Telegram в соответствии с его собственной политикой конфиденциальности.',
+      maps: '5. Google Maps',
+      mapsText: 'На сайте встроена карта Google Maps. При её загрузке устанавливается соединение с Google. В частности, Google может получить IP-адрес и технические сведения о браузере и использовании карты. Сервис предоставляется Google Ireland Limited и/или Google LLC; обработка за пределами Европейской экономической зоны не исключена. Карта нужна для отображения места занятий. Если для её загрузки требуется согласие, карту следует загружать только после предварительного согласия пользователя.',
+      fonts: '6. Внешние шрифты и библиотеки',
+      fontsText: 'Сайт загружает шрифты Google Fonts и библиотеку значков Font Awesome через CDN cdnjs.cloudflare.com. При загрузке этих ресурсов браузер соединяется с соответствующими серверами; могут передаваться IP-адрес и сведения о браузере. Ресурсы используются для оформления сайта. Если для такой загрузки требуется согласие, она должна происходить только после его получения. Альтернатива — хранить файлы шрифтов и библиотек непосредственно на сервере сайта.',
+      rights: '7. Ваши права',
+      rightsText: 'В рамках закона вы вправе запросить доступ к данным (Art. 15 DSGVO), исправление (Art. 16), удаление (Art. 17), ограничение обработки (Art. 18), переносимость данных (Art. 20), а также возразить против обработки на основаниях Art. 6 Abs. 1 lit. e или f DSGVO (Art. 21). Согласие можно отозвать в любое время на будущее. Также вы вправе подать жалобу в надзорный орган по защите данных.',
+      retention: '8. Срок хранения',
+      retentionText: 'Персональные данные хранятся только столько, сколько необходимо для соответствующей цели или сколько требуют законные обязанности по хранению. Обращения удаляются после завершения обработки, если отсутствуют законные основания для дальнейшего хранения. Для данных в Formspree дополнительно действуют сроки и настройки соответствующей учётной записи.',
+      status: 'Редакция: январь 2027 года. Перед публикацией текст необходимо сверить с фактическими сервисами, договорами и настройками.'
+    }
+  },
+  uk: {
+    impressum: {
+      title: 'Юридична інформація (Impressum)',
+      description: 'Юридична інформація про сайт LELYA DANCE.',
+      heading: 'Відомості про організацію',
+      intro: 'LELYA DANCE — танцювальний напрям Kultur-Bildungszentrum Fantasy e.V., а не окрема юридична особа.',
+      org: 'Kultur-Bildungszentrum Fantasy e.V.',
+      represented: 'Представник',
+      address: 'Юридична адреса',
+      activity: 'Місце проведення занять',
+      contact: 'Контакти',
+      register: 'Реєстр об’єднань',
+      court: 'Реєстраційний суд',
+      liability: 'Відповідальність за зміст',
+      liabilityText: 'Ми відповідаємо за власні матеріали на сайті відповідно до загального законодавства. Водночас ми не зобов’язані перевіряти сторонню інформацію, що передається або зберігається, чи розшукувати ознаки протиправної діяльності. Обов’язки щодо видалення або блокування інформації, встановлені законом, залишаються чинними.',
+      links: 'Відповідальність за посилання',
+      linksText: 'Сайт може містити посилання на сторонні ресурси. Ми не контролюємо їхній зміст і не відповідаємо за нього. За зміст пов’язаних сторінок відповідає відповідний оператор.',
+      copyright: 'Авторське право',
+      copyrightText: 'Матеріали та твори, створені власником сайту, захищені німецьким законодавством про авторське право. Їх копіювання та використання поза межами дозволеного законом можливі лише за попередньою письмовою згодою правовласника.'
+    },
+    datenschutz: {
+      title: 'Політика конфіденційності',
+      description: 'Інформація про обробку персональних даних на сайті LELYA DANCE.',
+      intro: 'Нижче описано, які персональні дані обробляються під час відвідування сайту та надсилання заявки.',
+      controller: '1. Відповідальний за обробку даних',
+      controllerText: 'Відповідальним за обробку даних у зв’язку з цим сайтом і танцювальним напрямом LELYA DANCE є:',
+      contact: 'Контакт із питань захисту даних',
+      hosting: '2. Хостинг і технічні журнали',
+      hostingText: 'Сайт розміщений на GitHub Pages. Під час відкриття сторінок хостинг-провайдер технічно обробляє дані з’єднання: IP-адресу, дату й час запиту, запитану сторінку або файл, обсяг переданих даних, відомості про браузер та операційну систему. Це потрібно для доставки сайту, безпеки, стабільної роботи й аналізу помилок. Правова підстава — Art. 6 Abs. 1 lit. f DSGVO: законний інтерес у безпечній і надійній роботі сайту.',
+      form: '3. Форма запису та звернень (Formspree)',
+      formText: 'Під час надсилання заявки на пробне заняття або запитання обробляються введені вами дані. Зокрема: ім’я дитини, вік, танцювальний досвід, ваш номер телефону, джерело інформації про студію та мова дитини. Вказуйте лише дані, необхідні для розгляду звернення. Інформація використовується для відповіді на заявку та зв’язку з вами. Правова підстава — Art. 6 Abs. 1 lit. b DSGVO, якщо звернення стосується підготовки участі або договору; в інших випадках — Art. 6 Abs. 1 lit. f DSGVO, законний інтерес в обробці запитів.',
+      formProvider: 'Технічний сервіс форми — Formspree, Inc. За інформацією Formspree, сервіс працює на інфраструктурі Amazon Web Services у США. Formspree зазначає, що використовує стандартні договірні положення (SCC) для міжнародної передачі даних. Тому передача персональних даних до третьої країни можлива. Докладніше — у документах Formspree про конфіденційність і безпеку. До використання сервісу оператору сайту слід укласти з Formspree договір про обробку даних (Auftragsverarbeitung) і перевірити правову підставу передачі.',
+      formLinks: 'Formspree: політика конфіденційності та інформація про безпеку',
+      gallery: '4. Фотогалерея та Telegram',
+      galleryText: 'На сайті публікуються фотографії із занять і заходів. Фотографії надаються через технічний сервіс Cloudflare Worker. У чинному процесі публікації файли передаються через Telegram; разом із ними зберігаються технічні ідентифікатори, категорія та підпис до фотографії. Фотографії дітей публікуються лише за наявності необхідної згоди законних представників. Щоб відкликати згоду або попросити видалити фото, зверніться за контактами вище. Під час використання Telegram дані також можуть оброблятися Telegram відповідно до його політики конфіденційності.',
+      maps: '5. Google Maps',
+      mapsText: 'На сайті вбудована карта Google Maps. Під час її завантаження встановлюється з’єднання з Google. Зокрема, Google може отримати IP-адресу та технічні відомості про браузер і використання карти. Сервіс надається Google Ireland Limited та/або Google LLC; обробка за межами Європейської економічної зони не виключена. Карта потрібна для відображення місця занять. Якщо для її завантаження потрібна згода, карту слід завантажувати лише після попередньої згоди користувача.',
+      fonts: '6. Зовнішні шрифти та бібліотеки',
+      fontsText: 'Сайт завантажує шрифти Google Fonts і бібліотеку значків Font Awesome через CDN cdnjs.cloudflare.com. Під час завантаження цих ресурсів браузер з’єднується з відповідними серверами; можуть передаватися IP-адреса та відомості про браузер. Ресурси використовуються для оформлення сайту. Якщо для такого завантаження потрібна згода, воно має відбуватися лише після її отримання. Альтернатива — зберігати файли шрифтів і бібліотек безпосередньо на сервері сайту.',
+      rights: '7. Ваші права',
+      rightsText: 'У межах закону ви маєте право на доступ до даних (Art. 15 DSGVO), виправлення (Art. 16), видалення (Art. 17), обмеження обробки (Art. 18), перенесення даних (Art. 20), а також заперечення проти обробки на підставах Art. 6 Abs. 1 lit. e або f DSGVO (Art. 21). Згоду можна відкликати в будь-який час на майбутнє. Також ви маєте право подати скаргу до наглядового органу із захисту даних.',
+      retention: '8. Строк зберігання',
+      retentionText: 'Персональні дані зберігаються лише стільки, скільки потрібно для відповідної мети або вимагають законні обов’язки щодо зберігання. Звернення видаляються після завершення обробки, якщо немає законних підстав зберігати їх довше. Для даних у Formspree додатково діють строки та налаштування відповідного облікового запису.',
+      status: 'Редакція: січень 2027 року. Перед публікацією текст потрібно звірити з фактичними сервісами, договорами та налаштуваннями.'
+    }
+  }
+};
+const t = copy[lang][kind];
+const canonicalPath = lang === 'uk' ? `/${kind}/` : `/${lang}/${kind}/`;
+const alternatePaths = {
+  uk: `/${kind}/`,
+  de: `/de/${kind}/`,
+  ru: `/ru/${kind}/`
+};
+---
+<SiteLayout lang={lang} pageTitle={`${t.title} | LELYA DANCE`} pageDescription={t.description} canonicalPath={canonicalPath}>
+  <main class="legal-page">
+    <div class="legal-inner">
+      <a class="legal-home" href={lang === 'uk' ? '/' : `/${lang}/`}>← {lang === 'de' ? 'Zurück zur Startseite' : lang === 'ru' ? 'На главную' : 'На головну'}</a>
+      <p class="legal-eyebrow">LELYA DANCE · Kultur-Bildungszentrum Fantasy e.V.</p>
+      <h1>{t.title}</h1>
+      {kind === 'impressum' ? (
+        <>
+          <h2>{t.heading}</h2>
+          <p>{t.intro}</p>
+          <section class="legal-card">
+            <h2>{t.org}</h2>
+            <p><strong>{t.represented}:</strong> Liubov Mogylova</p>
+            <p><strong>{t.address}:</strong><br />Siegesstraße 168<br />42287 Wuppertal<br />Deutschland</p>
+            <p><strong>{t.activity}:</strong><br />Friedrich-Engels-Allee 162a<br />42287 Wuppertal</p>
+            <p><strong>{t.contact}:</strong><br /><a href="mailto:fantasy.zentrum@gmail.com">fantasy.zentrum@gmail.com</a><br /><a href="tel:+4917622584386">+49 176 22584386</a></p>
+            <p><strong>{t.register}:</strong> VR 31094</p>
+            <p><strong>{t.court}:</strong> Amtsgericht Wuppertal</p>
+          </section>
+          <h2>{t.liability}</h2><p>{t.liabilityText}</p>
+          <h2>{t.links}</h2><p>{t.linksText}</p>
+          <h2>{t.copyright}</h2><p>{t.copyrightText}</p>
+        </>
+      ) : (
+        <>
+          <p>{t.intro}</p>
+          <h2>{t.controller}</h2>
+          <p>{t.controllerText}</p>
+          <section class="legal-card">
+            <h2>Kultur-Bildungszentrum Fantasy e.V.</h2>
+            <p>Liubov Mogylova</p>
+            <p>Siegesstraße 168<br />42287 Wuppertal<br />Deutschland</p>
+            <p><a href="mailto:fantasy.zentrum@gmail.com">fantasy.zentrum@gmail.com</a><br /><a href="tel:+4917622584386">+49 176 22584386</a></p>
+          </section>
+          <h2>{t.hosting}</h2><p>{t.hostingText}</p>
+          <h2>{t.form}</h2><p>{t.formText}</p><p>{t.formProvider}</p>
+          <p><a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">{t.formLinks}</a></p>
+          <h2>{t.gallery}</h2><p>{t.galleryText}</p>
+          <p><a href="https://telegram.org/privacy" target="_blank" rel="noopener noreferrer">Telegram — Privacy Policy</a></p>
+          <h2>{t.maps}</h2><p>{t.mapsText}</p>
+          <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google — Datenschutzerklärung</a></p>
+          <h2>{t.fonts}</h2><p>{t.fontsText}</p>
+          <p><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare — Privacy Policy</a></p>
+          <h2>{t.rights}</h2><p>{t.rightsText}</p>
+          <h2>{t.retention}</h2><p>{t.retentionText}</p>
+          <p class="legal-status">{t.status}</p>
+        </>
+      )}
+      <nav class="legal-language" aria-label="Language">
+        <a href={alternatePaths.de}>DE</a>
+        <a href={alternatePaths.uk}>UK</a>
+        <a href={alternatePaths.ru}>RU</a>
+      </nav>
+    </div>
+  </main>
+</SiteLayout>
